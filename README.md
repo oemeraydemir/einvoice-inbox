@@ -6,8 +6,9 @@ A privacy-first, local-first open-source toolkit for receiving, checking, reconc
 
 **Deutsch (Kurzfassung):** Freie Dart-Bausteine für den lokalen Empfang von E-Rechnungen:
 Format erkennen und XML aus ZUGFeRD-PDFs lesen (`einvoice_extract`), Originale unverändert und
-manipulationssicher nachvollziehbar ablegen (`einvoice_vault`) und Prüfergebnisse offizieller
-Engines einheitlich speichern (`einvoice_validate`). Alles läuft auf dem Gerät, ohne Cloud und Konto.
+manipulationssicher nachvollziehbar ablegen (`einvoice_vault`), prüfen, ob IBAN, Beträge und
+Rechnungsnummer aus dem XML auch im PDF sichtbar sind (`einvoice_consistency`), und Prüfergebnisse
+offizieller Engines einheitlich speichern (`einvoice_validate`). Alles läuft auf dem Gerät, ohne Cloud und Konto.
 Status: früher Prototyp, siehe `docs/VERIFICATION_STATUS.md` (was geprüft ist und wie).
 
 ## What this is
@@ -31,13 +32,16 @@ The hash chain is tamper-*evident*, not tamper-proof (`docs/THREAT_MODEL.md`).
 
 ## Verification status
 The four packages pass `dart analyze` and 64 Dart tests (vault 26, consistency 19, validate 5, extract 14, plus one optional
-corpus test that is skipped by default), locally and in GitHub Actions (commit `807ad1c`). The tests compare the Dart code with golden
+corpus test that is skipped by default), locally and in GitHub Actions (see the badge above). The tests compare the Dart code with golden
 values produced by independent Python reference implementations in `tool/`.
 
 What is **not** done yet: the PDF text adapter (the consistency check expects text from a PDF text extractor), encrypted storage,
 the engine adapter for official validation rules, the intake UI and the Flutter reference app. The consistency check can be fooled by hidden
 PDF text and does not read scans. The sample invoices are public test files, not real mail attachments.
 Details: `docs/VERIFICATION_STATUS.md` and `docs/THREAT_MODEL.md`.
+
+## Repository history
+This repository was created on 2026-11-28 from an earlier working copy; its history therefore starts with one import commit.
 
 ## AI assistance
 Parts of the code and documentation were drafted with AI assistance. The author reads, tests and maintains everything in this
