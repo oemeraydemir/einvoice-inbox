@@ -1,0 +1,298 @@
+{
+  "expectedEntries": [
+    {
+      "entryHash": "aa91bd2df580f96c832a72177d6072d2942408c9826c71d399c0dd23960afc8d",
+      "id": "inv-0001",
+      "index": 0,
+      "mediaType": "application/xml",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "receivedAtUtc": "2026-11-24T08:15:00Z",
+      "sha256Original": "31c6b6582712ed491e155f2988a70861411b91efbdc776c9de71d3574158bcc8",
+      "sizeBytes": 73
+    },
+    {
+      "entryHash": "a3bf6213efc5e556371b5be38abf09b78310233ac0617d07b47ae4162d74cbc8",
+      "id": "inv-0002",
+      "index": 1,
+      "mediaType": "application/pdf",
+      "prevHash": "aa91bd2df580f96c832a72177d6072d2942408c9826c71d399c0dd23960afc8d",
+      "receivedAtUtc": "2026-11-24T09:30:15.250Z",
+      "sha256Original": "3a0104d0b2c88659f633f3714bdb0843cd4e31bec4b0d935cf5907ab80a7c1b8",
+      "sizeBytes": 13
+    },
+    {
+      "entryHash": "fa84dac9d67fc475e139dc6e53cca14ebb01626bbc670cd30531b2e372bd0a80",
+      "id": "inv-0003",
+      "index": 2,
+      "mediaType": "application/xml",
+      "prevHash": "a3bf6213efc5e556371b5be38abf09b78310233ac0617d07b47ae4162d74cbc8",
+      "receivedAtUtc": "2026-11-25T07:00:00Z",
+      "sha256Original": "aac493c6a57d6a873ff549efda7937e6159fda7a570b6b4cbba76199c6b2f045",
+      "sizeBytes": 19
+    }
+  ],
+  "expectedHead": "fa84dac9d67fc475e139dc6e53cca14ebb01626bbc670cd30531b2e372bd0a80",
+  "export": {
+    "chainHead": "fa84dac9d67fc475e139dc6e53cca14ebb01626bbc670cd30531b2e372bd0a80",
+    "createdAtUtc": "2026-11-25T08:00:00Z",
+    "entries": [
+      {
+        "entryHash": "aa91bd2df580f96c832a72177d6072d2942408c9826c71d399c0dd23960afc8d",
+        "id": "inv-0001",
+        "index": 0,
+        "mediaType": "application/xml",
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "receivedAtUtc": "2026-11-24T08:15:00Z",
+        "sha256Original": "31c6b6582712ed491e155f2988a70861411b91efbdc776c9de71d3574158bcc8",
+        "sizeBytes": 73
+      },
+      {
+        "entryHash": "a3bf6213efc5e556371b5be38abf09b78310233ac0617d07b47ae4162d74cbc8",
+        "id": "inv-0002",
+        "index": 1,
+        "mediaType": "application/pdf",
+        "prevHash": "aa91bd2df580f96c832a72177d6072d2942408c9826c71d399c0dd23960afc8d",
+        "receivedAtUtc": "2026-11-24T09:30:15.250Z",
+        "sha256Original": "3a0104d0b2c88659f633f3714bdb0843cd4e31bec4b0d935cf5907ab80a7c1b8",
+        "sizeBytes": 13
+      },
+      {
+        "entryHash": "fa84dac9d67fc475e139dc6e53cca14ebb01626bbc670cd30531b2e372bd0a80",
+        "id": "inv-0003",
+        "index": 2,
+        "mediaType": "application/xml",
+        "prevHash": "a3bf6213efc5e556371b5be38abf09b78310233ac0617d07b47ae4162d74cbc8",
+        "receivedAtUtc": "2026-11-25T07:00:00Z",
+        "sha256Original": "aac493c6a57d6a873ff549efda7937e6159fda7a570b6b4cbba76199c6b2f045",
+        "sizeBytes": 19
+      }
+    ],
+    "entryCount": 3,
+    "format": "einvoice-vault-audit/v1"
+  },
+  "inputs": [
+    {
+      "bytesBase64": "PEludm9pY2UgeG1sbnM9InVybjpvYXNpczpuYW1lczpzcGVjaWZpY2F0aW9uOnVibDpzY2hlbWE6eHNkOkludm9pY2UtMiIvPg==",
+      "id": "inv-0001",
+      "mediaType": "application/xml",
+      "receivedAtUtc": "2026-11-24T08:15:00Z"
+    },
+    {
+      "bytesBase64": "JVBERi0xLjcgZGVtbw==",
+      "id": "inv-0002",
+      "mediaType": "application/pdf",
+      "receivedAtUtc": "2026-11-24T09:30:15.250Z"
+    },
+    {
+      "bytesBase64": "UmVjaG51bmcgw6TDtsO8IOKCrA==",
+      "id": "inv-0003",
+      "mediaType": "application/xml",
+      "receivedAtUtc": "2026-11-25T07:00:00Z"
+    }
+  ],
+  "scenarios": [
+    {
+      "expect": [],
+      "name": "clean",
+      "ops": []
+    },
+    {
+      "expect": [
+        "1:bad-entry-hash"
+      ],
+      "name": "change-id",
+      "ops": [
+        {
+          "entry": 1,
+          "field": "id",
+          "op": "set",
+          "value": "inv-9999"
+        }
+      ]
+    },
+    {
+      "expect": [
+        "1:bad-entry-hash"
+      ],
+      "name": "change-size",
+      "ops": [
+        {
+          "entry": 1,
+          "field": "sizeBytes",
+          "op": "set",
+          "value": 14
+        }
+      ]
+    },
+    {
+      "expect": [
+        "2:bad-entry-hash"
+      ],
+      "name": "change-media-type",
+      "ops": [
+        {
+          "entry": 2,
+          "field": "mediaType",
+          "op": "set",
+          "value": "text/plain"
+        }
+      ]
+    },
+    {
+      "expect": [
+        "-1:bad-export",
+        "1:bad-index",
+        "1:bad-prev-hash"
+      ],
+      "name": "delete-middle",
+      "ops": [
+        {
+          "entry": 1,
+          "op": "delete"
+        }
+      ]
+    },
+    {
+      "expect": [
+        "-1:bad-export",
+        "-1:bad-export"
+      ],
+      "name": "delete-last-keep-head",
+      "ops": [
+        {
+          "entry": 2,
+          "op": "delete"
+        }
+      ]
+    },
+    {
+      "expect": [
+        "0:bad-index",
+        "0:bad-prev-hash",
+        "1:bad-index",
+        "1:bad-prev-hash",
+        "2:bad-prev-hash"
+      ],
+      "name": "swap-first-two",
+      "ops": [
+        {
+          "a": 0,
+          "b": 1,
+          "op": "swap"
+        }
+      ]
+    },
+    {
+      "expect": [
+        "0:bad-field"
+      ],
+      "name": "bad-timestamp",
+      "ops": [
+        {
+          "entry": 0,
+          "field": "receivedAtUtc",
+          "op": "set",
+          "value": "2026-11-24 08:15:00"
+        }
+      ]
+    },
+    {
+      "expect": [
+        "0:bad-field",
+        "1:bad-prev-hash"
+      ],
+      "name": "uppercase-hash",
+      "ops": [
+        {
+          "entry": 0,
+          "field": "entryHash",
+          "op": "set",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ]
+    },
+    {
+      "expect": [
+        "0:bad-field"
+      ],
+      "name": "path-traversal-id",
+      "ops": [
+        {
+          "entry": 0,
+          "field": "id",
+          "op": "set",
+          "value": "../evil"
+        }
+      ]
+    },
+    {
+      "expect": [
+        "-1:bad-export"
+      ],
+      "name": "wrong-head",
+      "ops": [
+        {
+          "field": "chainHead",
+          "op": "top",
+          "value": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ]
+    },
+    {
+      "expect": [
+        "-1:bad-export"
+      ],
+      "name": "wrong-count",
+      "ops": [
+        {
+          "field": "entryCount",
+          "op": "top",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "blobOverride": {
+        "inv-0002": "JVBERi0xLjcgZGVtWA=="
+      },
+      "expect": [
+        "1:blob-hash-mismatch"
+      ],
+      "name": "blob-changed",
+      "ops": [],
+      "requireBlobs": true
+    },
+    {
+      "blobOverride": {
+        "inv-0003": "c2hvcnQ="
+      },
+      "expect": [
+        "2:blob-hash-mismatch",
+        "2:blob-size-mismatch"
+      ],
+      "name": "blob-truncated",
+      "ops": [],
+      "requireBlobs": true
+    },
+    {
+      "blobOverride": {
+        "inv-0001": null
+      },
+      "expect": [
+        "0:blob-missing"
+      ],
+      "name": "blob-missing",
+      "ops": [],
+      "requireBlobs": true
+    },
+    {
+      "blobOverride": {
+        "inv-0001": null
+      },
+      "expect": [],
+      "name": "blob-missing-not-required",
+      "ops": [],
+      "requireBlobs": false
+    }
+  ]
+}

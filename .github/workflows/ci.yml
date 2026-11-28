@@ -1,0 +1,69 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  dart:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [einvoice_vault, einvoice_extract, einvoice_validate, einvoice_consistency]
+    defaults:
+      run:
+        working-directory: packages/${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test
+
+  python-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pypdf lxml
+      - name: Golden vectors are reproducible
+        run: |
+          python tool/gen_golden.py
+          git diff --exit-code packages/einvoice_vault/test/golden.json
+      - name: Consistency golden cases are reproducible
+        run: |
+          python tool/gen_consistency_golden.py
+          git diff --exit-code packages/einvoice_consistency/test/golden.json
+
+  corpus:
+    # Informational: downloads public sample PDFs from other projects; the upstream corpus can change.
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pypdf lxml
+      - run: tool/fetch_corpus.sh corpus
+      - name: Python reference on 80+ real PDFs
+        run: python tool/ref_extract.py corpus /tmp/expected.json
+      - name: Reference results match the committed expectations
+        run: |
+          python -c "import json,sys; a=json.load(open('/tmp/expected.json')); b=json.load(open('packages/einvoice_extract/test/corpus_expected.json')); bad=[k for k in b if a.get(k)!=b[k]]; sys.exit('mismatch: %s' % bad[:5] if bad else 0)"
+      - name: Dart extractor on the same PDFs
+        working-directory: packages/einvoice_extract
+        run: |
+          dart pub get
+          EINVOICE_CORPUS=$GITHUB_WORKSPACE/corpus dart test
+      - name: End-to-end intake and tamper demo
+        run: python tool/e2e_demo.py corpus
+      - name: Consistency measurement on real PDFs
+        run: python tool/ref_consistency.py corpus

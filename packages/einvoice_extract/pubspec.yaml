@@ -1,0 +1,15 @@
+name: einvoice_extract
+description: Detects XRechnung (UBL, CII) and ZUGFeRD/Factur-X and pulls the embedded XML out of a PDF without changing the original bytes. Work in progress.
+version: 0.1.0
+repository: https://github.com/oemeraydemir/einvoice-inbox
+publish_to: none # remove before publishing to pub.dev
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  xml: ^6.5.0
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.0

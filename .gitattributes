@@ -1,0 +1,8 @@
+# Keep line endings deterministic across platforms.
+* text=auto eol=lf
+
+# Test fixtures embed exact bytes (PDF streams, XML, JSON goldens).
+# They must check out byte-identical to the committed blobs (LF), so git
+# must never apply CRLF conversion to them.
+packages/**/test/fixtures/** binary
+packages/**/test/*.json binary

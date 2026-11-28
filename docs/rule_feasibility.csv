@@ -1,0 +1,1088 @@
+file,id,flag,tier,features,context,test
+EN16931-UBL,BR-52,fatal,A,,cac:AdditionalDocumentReference,normalize-space(cbc:ID) != ''
+EN16931-UBL,BR-63,fatal,B,exists/empty,cac:AccountingCustomerParty/cac:Party/cbc:EndpointID,exists(@schemeID)
+EN16931-UBL,BR-11,fatal,A,,cac:AccountingCustomerParty/cac:Party/cac:PostalAddress,normalize-space(cac:Country/cbc:IdentificationCode) != ''
+EN16931-UBL,BR-51,warning,A,,cac:PaymentMeans/cac:CardAccount/cbc:PrimaryAccountNumberID,string-length(normalize-space(.))<=10
+EN16931-UBL,BR-57,fatal,B,exists/empty,cac:Delivery/cac:DeliveryLocation/cac:Address,exists(cac:Country/cbc:IdentificationCode)
+EN16931-UBL,BR-31,fatal,B,exists/empty,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = false()],exists(cbc:Amount)
+EN16931-UBL,BR-32,fatal,B,ends-with/case;exists/empty,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = false()],exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID)
+EN16931-UBL,BR-33,fatal,B,exists/empty,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = false()],exists(cbc:AllowanceChargeReason) or exists(cbc:AllowanceChargeReasonCode)
+EN16931-UBL,BR-CO-05,fatal,A,,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = false()],true()
+EN16931-UBL,BR-CO-21,fatal,B,exists/empty,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = false()],exists(cbc:AllowanceChargeReason) or exists(cbc:AllowanceChargeReasonCode)
+EN16931-UBL,BR-DEC-01,fatal,A,,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = false()],"string-length(substring-after(cbc:Amount,'.'))<=2"
+EN16931-UBL,BR-DEC-02,fatal,A,,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = false()],"string-length(substring-after(cbc:BaseAmount,'.'))<=2"
+EN16931-UBL,BR-36,fatal,B,exists/empty,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = true()],exists(cbc:Amount)
+EN16931-UBL,BR-37,fatal,B,ends-with/case;exists/empty,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = true()],exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID)
+EN16931-UBL,BR-38,fatal,B,exists/empty,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = true()],exists(cbc:AllowanceChargeReason) or exists(cbc:AllowanceChargeReasonCode)
+EN16931-UBL,BR-CO-06,fatal,A,,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = true()],true()
+EN16931-UBL,BR-CO-22,fatal,B,exists/empty,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = true()],exists(cbc:AllowanceChargeReason) or exists(cbc:AllowanceChargeReasonCode)
+EN16931-UBL,BR-DEC-05,fatal,A,,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = true()],"string-length(substring-after(cbc:Amount,'.'))<=2"
+EN16931-UBL,BR-DEC-06,fatal,A,,/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = true()],"string-length(substring-after(cbc:BaseAmount,'.'))<=2"
+EN16931-UBL,BR-12,fatal,B,exists/empty,cac:LegalMonetaryTotal,exists(cbc:LineExtensionAmount)
+EN16931-UBL,BR-13,fatal,B,exists/empty,cac:LegalMonetaryTotal,exists(cbc:TaxExclusiveAmount)
+EN16931-UBL,BR-14,fatal,B,exists/empty,cac:LegalMonetaryTotal,exists(cbc:TaxInclusiveAmount)
+EN16931-UBL,BR-15,fatal,B,exists/empty,cac:LegalMonetaryTotal,exists(cbc:PayableAmount)
+EN16931-UBL,BR-CO-10,fatal,C,xs-cast/constructor,cac:LegalMonetaryTotal,(xs:decimal(cbc:LineExtensionAmount) = xs:decimal(round(sum(//(cac:InvoiceLine|cac:CreditNoteLine)/xs:decimal(cbc:LineExtensionAmount)) * 10 * 10) div 100))
+EN16931-UBL,BR-CO-11,fatal,C,xs-cast/constructor,cac:LegalMonetaryTotal,xs:decimal(cbc:AllowanceTotalAmount) = (round(sum(../cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount)) * 10 * 10) div 100) or (not(cbc:AllowanceTotalAmount) and not(../cac:AllowanceCharge[cbc:ChargeIndicator=false()]))
+EN16931-UBL,BR-CO-12,fatal,C,xs-cast/constructor,cac:LegalMonetaryTotal,xs:decimal(cbc:ChargeTotalAmount) = (round(sum(../cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount)) * 10 * 10) div 100) or (not(cbc:ChargeTotalAmount) and not(../cac:AllowanceCharge[cbc:ChargeIndicator=true()]))
+EN16931-UBL,BR-CO-13,fatal,C,xs-cast/constructor,cac:LegalMonetaryTotal,((cbc:ChargeTotalAmount) and (cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = round((xs:decimal(cbc:LineExtensionAmount) + xs:decimal(cbc:ChargeTotalAmount) - xs:decimal(cbc:AllowanceTotalAmount)) * 10 * 10) div 100 )) or (not(cbc:ChargeTotalAmount) and (cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = round((xs:decimal(cbc:LineExtensionAmount) - xs:decimal(c
+EN16931-UBL,BR-CO-16,fatal,C,xs-cast/constructor,cac:LegalMonetaryTotal,(exists(cbc:PrepaidAmount) and not(exists(cbc:PayableRoundingAmount)) and (xs:decimal(cbc:PayableAmount) = (round((xs:decimal(cbc:TaxInclusiveAmount) - xs:decimal(cbc:PrepaidAmount)) * 10 * 10) div 100))) or (not(exists(cbc:PrepaidAmount)) and not(exists(cbc:PayableRoundingAmount)) and xs:decimal(cbc:PayableAmount) = xs:decimal(cbc:TaxInclusiveAmount)) or (exists(cbc:PrepaidAmount) and exists(cbc:
+EN16931-UBL,BR-DEC-09,fatal,A,,cac:LegalMonetaryTotal,"string-length(substring-after(cbc:LineExtensionAmount,'.'))<=2"
+EN16931-UBL,BR-DEC-10,fatal,A,,cac:LegalMonetaryTotal,"string-length(substring-after(cbc:AllowanceTotalAmount,'.'))<=2"
+EN16931-UBL,BR-DEC-11,fatal,A,,cac:LegalMonetaryTotal,"string-length(substring-after(cbc:ChargeTotalAmount,'.'))<=2"
+EN16931-UBL,BR-DEC-12,fatal,A,,cac:LegalMonetaryTotal,"string-length(substring-after(cbc:TaxExclusiveAmount,'.'))<=2"
+EN16931-UBL,BR-DEC-14,fatal,A,,cac:LegalMonetaryTotal,"string-length(substring-after(cbc:TaxInclusiveAmount,'.'))<=2"
+EN16931-UBL,BR-DEC-16,fatal,A,,cac:LegalMonetaryTotal,"string-length(substring-after(cbc:PrepaidAmount,'.'))<=2"
+EN16931-UBL,BR-DEC-17,fatal,A,,cac:LegalMonetaryTotal,"string-length(substring-after(cbc:PayableRoundingAmount,'.'))<=2"
+EN16931-UBL,BR-DEC-18,fatal,A,,cac:LegalMonetaryTotal,"string-length(substring-after(cbc:PayableAmount,'.'))<=2"
+EN16931-UBL,BR-01,fatal,A,,/ubl:Invoice | /cn:CreditNote,normalize-space(cbc:CustomizationID) != ''
+EN16931-UBL,BR-02,fatal,A,,/ubl:Invoice | /cn:CreditNote,normalize-space(cbc:ID) != ''
+EN16931-UBL,BR-03,fatal,A,,/ubl:Invoice | /cn:CreditNote,normalize-space(cbc:IssueDate) != ''
+EN16931-UBL,BR-04,fatal,A,,/ubl:Invoice | /cn:CreditNote,normalize-space(cbc:InvoiceTypeCode) != '' or normalize-space(cbc:CreditNoteTypeCode) !=''
+EN16931-UBL,BR-05,fatal,A,,/ubl:Invoice | /cn:CreditNote,normalize-space(cbc:DocumentCurrencyCode) != ''
+EN16931-UBL,BR-06,fatal,A,,/ubl:Invoice | /cn:CreditNote,normalize-space(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) != ''
+EN16931-UBL,BR-07,fatal,A,,/ubl:Invoice | /cn:CreditNote,normalize-space(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) != ''
+EN16931-UBL,BR-08,fatal,B,exists/empty,/ubl:Invoice | /cn:CreditNote,exists(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress)
+EN16931-UBL,BR-10,fatal,B,exists/empty,/ubl:Invoice | /cn:CreditNote,exists(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress)
+EN16931-UBL,BR-16,fatal,B,exists/empty,/ubl:Invoice | /cn:CreditNote,exists(cac:InvoiceLine) or exists(cac:CreditNoteLine)
+EN16931-UBL,BR-53,fatal,C,some/every,/ubl:Invoice | /cn:CreditNote,every $taxcurrency in cbc:TaxCurrencyCode satisfies exists(//cac:TaxTotal/cbc:TaxAmount[@currencyID=$taxcurrency])
+EN16931-UBL,BR-AE-01,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'AE']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'AE'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'AE']) = 
+EN16931-UBL,BR-AE-02,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID)) and (exists(//cac:AccountingCustomerParty/cac:Party/c
+EN16931-UBL,BR-AE-03,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) = 'AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID)) and (exists(//
+EN16931-UBL,BR-AE-04,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID) = 'AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID)) and (exists(//c
+EN16931-UBL,BR-CO-03,fatal,B,exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(cbc:TaxPointDate) and not(cac:InvoicePeriod/cbc:DescriptionCode)) or (not(cbc:TaxPointDate) and exists(cac:InvoicePeriod/cbc:DescriptionCode)) or (not(cbc:TaxPointDate) and not(cac:InvoicePeriod/cbc:DescriptionCode))
+EN16931-UBL,BR-CO-15,fatal,C,some/every;value-compare;xs-cast/constructor,/ubl:Invoice | /cn:CreditNote,every $Currency in cbc:DocumentCurrencyCode satisfies (count(cac:TaxTotal/xs:decimal(cbc:TaxAmount[@currencyID=$Currency])) eq 1) and (cac:LegalMonetaryTotal/xs:decimal(cbc:TaxInclusiveAmount) = round( (cac:LegalMonetaryTotal/xs:decimal(cbc:TaxExclusiveAmount) + cac:TaxTotal/xs:decimal(cbc:TaxAmount[@currencyID=$Currency])) * 10 * 10) div 100)
+EN16931-UBL,BR-CO-18,fatal,B,exists/empty,/ubl:Invoice | /cn:CreditNote,exists(cac:TaxTotal/cac:TaxSubtotal)
+EN16931-UBL,BR-DEC-13,fatal,A,,/ubl:Invoice | /cn:CreditNote,"(//cac:TaxTotal/cbc:TaxAmount[@currencyID = cbc:DocumentCurrencyCode] and (string-length(substring-after(//cac:TaxTotal/cbc:TaxAmount[@currencyID = cbc:DocumentCurrencyCode],'.'))<=2)) or (not(//cac:TaxTotal/cbc:TaxAmount[@currencyID = cbc:DocumentCurrencyCode]))"
+EN16931-UBL,BR-DEC-15,fatal,A,,/ubl:Invoice | /cn:CreditNote,"(//cac:TaxTotal/cbc:TaxAmount[@currencyID = cbc:TaxCurrencyCode] and (string-length(substring-after(//cac:TaxTotal/cbc:TaxAmount[@currencyID = cbc:TaxCurrencyCode],'.'))<=2)) or (not(//cac:TaxTotal/cbc:TaxAmount[@currencyID = cbc:TaxCurrencyCode]))"
+EN16931-UBL,BR-E-01,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E']) = 1))
+EN16931-UBL,BR-E-02,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//cac:ClassifiedTaxCategory[normalize-s
+EN16931-UBL,BR-E-03,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//
+EN16931-UBL,BR-E-04,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//c
+EN16931-UBL,BR-G-01,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'G']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'G'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'G']) = 1))
+EN16931-UBL,BR-G-02,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'G'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:Compa
+EN16931-UBL,BR-G-03,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='G']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exist
+EN16931-UBL,BR-G-04,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='G']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists
+EN16931-UBL,BR-IC-01,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'K']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'K'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'K']) = 1))
+EN16931-UBL,BR-IC-02,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:Compa
+EN16931-UBL,BR-IC-03,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) = 'K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(
+EN16931-UBL,BR-IC-04,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID) = 'K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(u
+EN16931-UBL,BR-IC-11,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'K']) and (string-length(cac:Delivery/cbc:ActualDeliveryDate) > 1 or (cac:InvoicePeriod/*))) or (not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'K']))
+EN16931-UBL,BR-IC-12,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'K']) and (string-length(cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode) >1)) or (not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'K']))
+EN16931-UBL,BR-AF-01,fatal,B,ends-with/case,/ubl:Invoice | /cn:CreditNote,((count(//cac:AllowanceCharge/cac:TaxCategory[normalize-space(cbc:ID) = 'L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) + count(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'])) > 0 and count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cbc:ID = 'L']) > 0) or ((count(//cac:AllowanceCharge/cac:TaxCategory[normalize-s
+EN16931-UBL,BR-AF-02,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//cac:ClassifiedTaxCategory[normalize-s
+EN16931-UBL,BR-AF-03,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//
+EN16931-UBL,BR-AF-04,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//c
+EN16931-UBL,BR-AG-01,fatal,B,ends-with/case,/ubl:Invoice | /cn:CreditNote,((count(//cac:AllowanceCharge/cac:TaxCategory[normalize-space(cbc:ID) = 'M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) + count(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'])) > 0 and count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cbc:ID = 'M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) > 0) or 
+EN16931-UBL,BR-AG-02,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//cac:ClassifiedTaxCategory[normalize-s
+EN16931-UBL,BR-AG-03,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//
+EN16931-UBL,BR-AG-04,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//c
+EN16931-UBL,BR-O-01,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) = 1))
+EN16931-UBL,BR-O-02,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (not(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID)
+EN16931-UBL,BR-O-03,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists((/ubl:Invoice|/cn:CreditNote)/cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (not(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxS
+EN16931-UBL,BR-O-04,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists((/ubl:Invoice|/cn:CreditNote)/cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (not(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxSc
+EN16931-UBL,BR-O-11,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT
+EN16931-UBL,BR-O-12,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normali
+EN16931-UBL,BR-O-13,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(up
+EN16931-UBL,BR-O-14,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(//cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upp
+EN16931-UBL,BR-S-01,fatal,A,,/ubl:Invoice | /cn:CreditNote,((count(//cac:AllowanceCharge/cac:TaxCategory[normalize-space(cbc:ID) = 'S']) + count(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'S'])) > 0 and count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'S']) > 0) or ((count(//cac:AllowanceCharge/cac:TaxCategory[normalize-space(cbc:ID) = 'S']) + count(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'S'])) = 0 and
+EN16931-UBL,BR-S-02,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//cac:ClassifiedTaxCategory[normalize-s
+EN16931-UBL,BR-S-03,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//
+EN16931-UBL,BR-S-04,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//c
+EN16931-UBL,BR-Z-01,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z']) = 1))
+EN16931-UBL,BR-Z-02,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//cac:ClassifiedTaxCategory[normalize-s
+EN16931-UBL,BR-Z-03,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//
+EN16931-UBL,BR-Z-04,fatal,B,ends-with/case;exists/empty,/ubl:Invoice | /cn:CreditNote,(exists(//cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (exists(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID)or exists(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists(//ca
+EN16931-UBL,BR-B-01,fatal,A,,/ubl:Invoice | /cn:CreditNote,(not(//cbc:IdentificationCode != 'IT') and (//cac:TaxCategory/cbc:ID ='B' or //cac:ClassifiedTaxCategory/cbc:ID = 'B')) or (not(//cac:TaxCategory/cbc:ID ='B' or //cac:ClassifiedTaxCategory/cbc:ID = 'B'))
+EN16931-UBL,BR-B-02,fatal,A,,/ubl:Invoice | /cn:CreditNote,((cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID ='B' or cac:AllowanceCharge/cac:TaxCategory/cbc:ID ='B' or //cac:ClassifiedTaxCategory/cbc:ID = 'B') and (not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID ='S' or cac:AllowanceCharge/cac:TaxCategory/cbc:ID ='S' or //cac:ClassifiedTaxCategory/cbc:ID = 'S'))) or (not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID ='B' or cac:Allowance
+EN16931-UBL,BR-21,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,normalize-space(cbc:ID) != ''
+EN16931-UBL,BR-22,fatal,B,exists/empty,cac:InvoiceLine | cac:CreditNoteLine,exists(cbc:InvoicedQuantity) or exists(cbc:CreditedQuantity)
+EN16931-UBL,BR-23,fatal,B,exists/empty,cac:InvoiceLine | cac:CreditNoteLine,exists(cbc:InvoicedQuantity/@unitCode) or exists(cbc:CreditedQuantity/@unitCode)
+EN16931-UBL,BR-24,fatal,B,exists/empty,cac:InvoiceLine | cac:CreditNoteLine,exists(cbc:LineExtensionAmount)
+EN16931-UBL,BR-25,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,normalize-space(cac:Item/cbc:Name) != ''
+EN16931-UBL,BR-26,fatal,B,exists/empty,cac:InvoiceLine | cac:CreditNoteLine,exists(cac:Price/cbc:PriceAmount)
+EN16931-UBL,BR-27,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,(cac:Price/cbc:PriceAmount) >= 0
+EN16931-UBL,BR-28,fatal,B,exists/empty,cac:InvoiceLine | cac:CreditNoteLine,(cac:Price/cac:AllowanceCharge/cbc:BaseAmount) >= 0 or not(exists(cac:Price/cac:AllowanceCharge/cbc:BaseAmount))
+EN16931-UBL,BR-CO-04,fatal,B,ends-with/case,cac:InvoiceLine | cac:CreditNoteLine,(cac:Item/cac:ClassifiedTaxCategory[cac:TaxScheme/(normalize-space(upper-case(cbc:ID))='VAT')]/cbc:ID)
+EN16931-UBL,BR-DEC-23,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,"string-length(substring-after(cbc:LineExtensionAmount,'.'))<=2"
+EN16931-UBL,BR-41,fatal,B,exists/empty,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()],exists(cbc:Amount)
+EN16931-UBL,BR-42,fatal,B,exists/empty,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()],exists(cbc:AllowanceChargeReason) or exists(cbc:AllowanceChargeReasonCode)
+EN16931-UBL,BR-CO-07,fatal,A,,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()],true()
+EN16931-UBL,BR-CO-23,fatal,B,exists/empty,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()],exists(cbc:AllowanceChargeReason) or exists(cbc:AllowanceChargeReasonCode)
+EN16931-UBL,BR-DEC-24,fatal,A,,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()],"string-length(substring-after(cbc:Amount,'.'))<=2"
+EN16931-UBL,BR-DEC-25,fatal,A,,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()],"string-length(substring-after(cbc:BaseAmount,'.'))<=2"
+EN16931-UBL,BR-43,fatal,B,exists/empty,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()],exists(cbc:Amount)
+EN16931-UBL,BR-44,fatal,B,exists/empty,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()],exists(cbc:AllowanceChargeReason) or exists(cbc:AllowanceChargeReasonCode)
+EN16931-UBL,BR-CO-08,fatal,A,,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()],true()
+EN16931-UBL,BR-CO-24,fatal,B,exists/empty,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()],exists(cbc:AllowanceChargeReason) or exists(cbc:AllowanceChargeReasonCode)
+EN16931-UBL,BR-DEC-27,fatal,A,,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()],"string-length(substring-after(cbc:Amount,'.'))<=2"
+EN16931-UBL,BR-DEC-28,fatal,A,,//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()],"string-length(substring-after(cbc:BaseAmount,'.'))<=2"
+EN16931-UBL,BR-30,fatal,C,xs-cast/constructor,cac:InvoiceLine/cac:InvoicePeriod | cac:CreditNoteLine/cac:InvoicePeriod,(exists(cbc:EndDate) and exists(cbc:StartDate) and xs:date(cbc:EndDate) >= xs:date(cbc:StartDate)) or not(exists(cbc:StartDate)) or not(exists(cbc:EndDate))
+EN16931-UBL,BR-CO-20,fatal,B,exists/empty,cac:InvoiceLine/cac:InvoicePeriod | cac:CreditNoteLine/cac:InvoicePeriod,exists(cbc:StartDate) or exists(cbc:EndDate)
+EN16931-UBL,BR-29,fatal,C,xs-cast/constructor,cac:InvoicePeriod,(exists(cbc:EndDate) and exists(cbc:StartDate) and xs:date(cbc:EndDate) >= xs:date(cbc:StartDate)) or not(exists(cbc:StartDate)) or not(exists(cbc:EndDate))
+EN16931-UBL,BR-CO-19,fatal,B,exists/empty,cac:InvoicePeriod,exists(cbc:StartDate) or exists(cbc:EndDate) or (exists(cbc:DescriptionCode) and not(exists(cbc:StartDate)) and not(exists(cbc:EndDate)))
+EN16931-UBL,BR-54,fatal,B,exists/empty,//cac:AdditionalItemProperty,exists(cbc:Name) and exists(cbc:Value)
+EN16931-UBL,BR-65,fatal,B,exists/empty,cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode | cac:CreditNoteLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode,exists(@listID)
+EN16931-UBL,BR-64,fatal,B,exists/empty,cac:InvoiceLine/cac:Item/cac:StandardItemIdentification/cbc:ID | cac:CreditNoteLine/cac:Item/cac:StandardItemIdentification/cbc:ID,exists(@schemeID)
+EN16931-UBL,BR-CL-08,fatal,A,,/ubl:Invoice/cbc:Note | /cn:CreditNote/cbc:Note,"(contains(.,'#') and string-length(substring-before(substring-after(.,'#'),'#'))=3 and ( ( contains(' AAA AAB AAC AAD AAE AAF AAG AAI AAJ AAK AAL AAM AAN AAO AAP AAQ AAR AAS AAT AAU AAV AAW AAX AAY AAZ ABA ABB ABC ABD ABE ABF ABG ABH ABI ABJ ABK ABL ABM ABN ABO ABP ABQ ABR ABS ABT ABU ABV ABW ABX ABZ ACA ACB ACC ACD ACE ACF ACG ACH ACI ACJ ACK ACL ACM ACN ACO ACP ACQ ACR ACS ACT ACU ACV ACW ACX AC"
+EN16931-UBL,BR-17,fatal,B,exists/empty,cac:PayeeParty,exists(cac:PartyName/cbc:Name) and (not(cac:PartyName/cbc:Name = ../cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name) and not(cac:PartyIdentification/cbc:ID = ../cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID) )
+EN16931-UBL,BR-50,fatal,A,,cac:PaymentMeans[cbc:PaymentMeansCode='30' or cbc:PaymentMeansCode='58']/cac:PayeeFinancialAccount,normalize-space(cbc:ID) != ''
+EN16931-UBL,BR-49,fatal,B,exists/empty,cac:PaymentMeans,exists(cbc:PaymentMeansCode)
+EN16931-UBL,BR-61,fatal,B,exists/empty,cac:PaymentMeans,(exists(cac:PayeeFinancialAccount/cbc:ID) and ((normalize-space(cbc:PaymentMeansCode) = '30') or (normalize-space(cbc:PaymentMeansCode) = '58') )) or ((normalize-space(cbc:PaymentMeansCode) != '30') and (normalize-space(cbc:PaymentMeansCode) != '58'))
+EN16931-UBL,BR-55,fatal,B,exists/empty,cac:BillingReference,exists(cac:InvoiceDocumentReference/cbc:ID)
+EN16931-UBL,BR-CO-26,fatal,B,ends-with/case;exists/empty,cac:AccountingSupplierParty,exists(cac:Party/cac:PartyTaxScheme[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:CompanyID) or exists(cac:Party/cac:PartyIdentification/cbc:ID[not(@schemeID = 'SEPA')]) or exists(cac:Party/cac:PartyLegalEntity/cbc:CompanyID)
+EN16931-UBL,BR-62,fatal,B,exists/empty,cac:AccountingSupplierParty/cac:Party/cbc:EndpointID,exists(@schemeID)
+EN16931-UBL,BR-09,fatal,A,,cac:AccountingSupplierParty/cac:Party/cac:PostalAddress,normalize-space(cac:Country/cbc:IdentificationCode) != ''
+EN16931-UBL,BR-18,fatal,A,,cac:TaxRepresentativeParty,normalize-space(cac:PartyName/cbc:Name) != ''
+EN16931-UBL,BR-19,fatal,B,exists/empty,cac:TaxRepresentativeParty,exists(cac:PostalAddress)
+EN16931-UBL,BR-56,fatal,B,ends-with/case;exists/empty,cac:TaxRepresentativeParty,exists(cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID)
+EN16931-UBL,BR-20,fatal,A,,cac:TaxRepresentativeParty/cac:PostalAddress,normalize-space(cac:Country/cbc:IdentificationCode) != ''
+EN16931-UBL,BR-CO-14,fatal,C,xs-cast/constructor,/ubl:Invoice/cac:TaxTotal | /cn:CreditNote/cac:TaxTotal,(xs:decimal(child::cbc:TaxAmount)= round((sum(cac:TaxSubtotal/xs:decimal(cbc:TaxAmount)) * 10 * 10)) div 100) or not(cac:TaxSubtotal)
+EN16931-UBL,BR-45,fatal,B,exists/empty,cac:TaxTotal/cac:TaxSubtotal,exists(cbc:TaxableAmount)
+EN16931-UBL,BR-46,fatal,B,exists/empty,cac:TaxTotal/cac:TaxSubtotal,exists(cbc:TaxAmount)
+EN16931-UBL,BR-47,fatal,B,ends-with/case;exists/empty,cac:TaxTotal/cac:TaxSubtotal,exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID)
+EN16931-UBL,BR-48,fatal,B,ends-with/case;exists/empty,cac:TaxTotal/cac:TaxSubtotal,exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:Percent) or (cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/normalize-space(cbc:ID)='O')
+EN16931-UBL,BR-CO-17,fatal,C,xs-cast/constructor,cac:TaxTotal/cac:TaxSubtotal,(round(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent)) = 0 and (round(xs:decimal(cbc:TaxAmount)) = 0)) or (round(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent)) != 0 and ((abs(xs:decimal(cbc:TaxAmount)) - 1 < round(abs(xs:decimal(cbc:TaxableAmount)) * (cac:TaxCategory[cac:TaxScheme/normalize-space(u
+EN16931-UBL,BR-DEC-19,fatal,A,,cac:TaxTotal/cac:TaxSubtotal,"string-length(substring-after(cbc:TaxableAmount,'.'))<=2"
+EN16931-UBL,BR-DEC-20,fatal,A,,cac:TaxTotal/cac:TaxSubtotal,"string-length(substring-after(cbc:TaxAmount,'.'))<=2"
+EN16931-UBL,BR-CO-09,fatal,B,ends-with/case,//cac:PartyTaxScheme[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],( contains( ' 1A AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH EL ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB
+EN16931-UBL,BR-AE-08,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(exists(//cac:InvoiceLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='AE']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='AE']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:
+EN16931-UBL,BR-AE-09,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],xs:decimal(../cbc:TaxAmount) = 0
+EN16931-UBL,BR-AE-10,fatal,B,ends-with/case;exists/empty,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],exists(cbc:TaxExemptionReason) or (exists(cbc:TaxExemptionReasonCode) )
+EN16931-UBL,BR-AE-06,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-AE-07,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-AE-05,fatal,C,xs-cast/constructor,cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'AE'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-E-08,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(exists(//cac:InvoiceLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='E']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='E']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:Ta
+EN16931-UBL,BR-E-09,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],xs:decimal(../cbc:TaxAmount) = 0
+EN16931-UBL,BR-E-10,fatal,B,ends-with/case;exists/empty,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],exists(cbc:TaxExemptionReason) or exists(cbc:TaxExemptionReasonCode)
+EN16931-UBL,BR-E-06,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-E-07,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-E-05,fatal,C,xs-cast/constructor,cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-G-08,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'G'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(exists(//cac:InvoiceLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='G']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='G']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:Ta
+EN16931-UBL,BR-G-09,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'G'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],xs:decimal(../cbc:TaxAmount) = 0
+EN16931-UBL,BR-G-10,fatal,B,ends-with/case;exists/empty,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'G'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],exists(cbc:TaxExemptionReason) or (exists(cbc:TaxExemptionReasonCode) )
+EN16931-UBL,BR-G-06,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='G'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-G-07,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='G'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-G-05,fatal,C,xs-cast/constructor,cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'G'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'G'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-IC-08,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(exists(//cac:InvoiceLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='K']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='K']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:Ta
+EN16931-UBL,BR-IC-09,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],xs:decimal(../cbc:TaxAmount) = 0
+EN16931-UBL,BR-IC-10,fatal,B,ends-with/case;exists/empty,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],exists(cbc:TaxExemptionReason) or (exists(cbc:TaxExemptionReasonCode) )
+EN16931-UBL,BR-IC-06,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-IC-07,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-IC-05,fatal,C,xs-cast/constructor,cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'K'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-AF-08,fatal,C,some/every;xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],every $rate in xs:decimal(cbc:Percent) satisfies ((exists(//cac:InvoiceLine) and ((../xs:decimal(cbc:TaxableAmount - 1) < (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='L'][cac:Item/cac:ClassifiedTaxCategory/xs:decimal(cbc:Percent) =$rate]/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/n
+EN16931-UBL,BR-AF-09,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(abs(xs:decimal(../cbc:TaxAmount)) - 1 < round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 ) and (abs(xs:decimal(../cbc:TaxAmount)) + 1 > round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 )
+EN16931-UBL,BR-AF-10,fatal,B,ends-with/case,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],not(cbc:TaxExemptionReason) and not(cbc:TaxExemptionReasonCode)
+EN16931-UBL,BR-AF-06,fatal,B,ends-with/case,cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(cbc:Percent) >= 0
+EN16931-UBL,BR-AF-07,fatal,B,ends-with/case,cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(cbc:Percent) >= 0
+EN16931-UBL,BR-AF-05,fatal,B,ends-with/case,cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']| cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'L'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(cbc:Percent) >= 0
+EN16931-UBL,BR-AG-08,fatal,C,some/every;xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],every $rate in xs:decimal(cbc:Percent) satisfies ((exists(//cac:InvoiceLine) and ((../xs:decimal(cbc:TaxableAmount - 1) < (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='M'][cac:Item/cac:ClassifiedTaxCategory/xs:decimal(cbc:Percent) =$rate]/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/n
+EN16931-UBL,BR-AG-09,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(abs(xs:decimal(../cbc:TaxAmount)) - 1 < round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 ) and (abs(xs:decimal(../cbc:TaxAmount)) + 1 > round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 )
+EN16931-UBL,BR-AG-10,fatal,B,ends-with/case,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],not(cbc:TaxExemptionReason) and not(cbc:TaxExemptionReasonCode)
+EN16931-UBL,BR-AG-06,fatal,B,ends-with/case,cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(cbc:Percent) >= 0
+EN16931-UBL,BR-AG-07,fatal,B,ends-with/case,cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(cbc:Percent) >= 0
+EN16931-UBL,BR-AG-05,fatal,B,ends-with/case,cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']| cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'M'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(cbc:Percent) >= 0
+EN16931-UBL,BR-O-08,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(exists(//cac:InvoiceLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:Ta
+EN16931-UBL,BR-O-09,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],xs:decimal(../cbc:TaxAmount) = 0
+EN16931-UBL,BR-O-10,fatal,B,ends-with/case;exists/empty,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],exists(cbc:TaxExemptionReason) or (exists(cbc:TaxExemptionReasonCode) )
+EN16931-UBL,BR-O-06,fatal,B,ends-with/case,cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],not(cbc:Percent)
+EN16931-UBL,BR-O-07,fatal,B,ends-with/case,cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],not(cbc:Percent)
+EN16931-UBL,BR-O-05,fatal,B,ends-with/case,cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],not(cbc:Percent)
+EN16931-UBL,BR-S-08,fatal,C,some/every;xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],every $rate in xs:decimal(cbc:Percent) satisfies (((exists(//cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID) = 'S'][cac:Item/cac:ClassifiedTaxCategory/xs:decimal(cbc:Percent) =$rate]) or exists(//cac:AllowanceCharge[cac:TaxCategory/normalize-space(cbc:ID)='S'][cac:TaxCategory/xs:decimal(cbc:Percent) = $rate])) and ((../xs:decimal(cbc:TaxableAmount - 1) < (sum(../../../ca
+EN16931-UBL,BR-S-09,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(abs(xs:decimal(../cbc:TaxAmount)) - 1 < round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 ) and (abs(xs:decimal(../cbc:TaxAmount)) + 1 > round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 )
+EN16931-UBL,BR-S-10,fatal,B,ends-with/case,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],not(cbc:TaxExemptionReason) and not(cbc:TaxExemptionReasonCode)
+EN16931-UBL,BR-S-06,fatal,B,ends-with/case,cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(cbc:Percent) > 0
+EN16931-UBL,BR-S-07,fatal,B,ends-with/case,cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(cbc:Percent) > 0
+EN16931-UBL,BR-S-05,fatal,B,ends-with/case,cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(cbc:Percent) > 0
+EN16931-UBL,BR-Z-08,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(exists(//cac:InvoiceLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='Z']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='Z']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:Ta
+EN16931-UBL,BR-Z-09,fatal,C,xs-cast/constructor,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],xs:decimal(../cbc:TaxAmount) = 0
+EN16931-UBL,BR-Z-10,fatal,B,ends-with/case,/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],not((cbc:TaxExemptionReason) or (cbc:TaxExemptionReasonCode))
+EN16931-UBL,BR-Z-06,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-Z-07,fatal,C,xs-cast/constructor,cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,BR-Z-05,fatal,C,xs-cast/constructor,cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'],(xs:decimal(cbc:Percent) = 0)
+EN16931-UBL,UBL-SR-51,fatal,A,,//cac:PostalAddress | //cac:Address,not(cac:AddressLine) or count(cac:AddressLine) = 1
+EN16931-UBL,UBL-SR-42,fatal,A,,cac:AccountingSupplierParty/cac:Party,(count(cac:PartyTaxScheme) <= 2)
+EN16931-UBL,UBL-SR-33,fatal,A,,cac:AdditionalDocumentReference,(count(cbc:DocumentDescription) <= 1)
+EN16931-UBL,UBL-SR-43,fatal,A,,cac:AdditionalDocumentReference,((cbc:DocumentTypeCode='130') or ((local-name(/*) = 'CreditNote') and (cbc:DocumentTypeCode='50')) or (not(cbc:ID/@schemeID) and not(cbc:DocumentTypeCode)))
+EN16931-UBL,UBL-DT-01,fatal,B,ends-with/case,"//*[ends-with(name(), 'Amount') and not(ends-with(name(),'PriceAmount')) and not(ancestor::cac:Price/cac:AllowanceCharge)]","string-length(substring-after(.,'.'))<=2"
+EN16931-UBL,UBL-DT-06,fatal,B,ends-with/case,"//*[ends-with(name(), 'BinaryObject')]",(@mimeCode)
+EN16931-UBL,UBL-DT-07,fatal,B,ends-with/case,"//*[ends-with(name(), 'BinaryObject')]",(@filename)
+EN16931-UBL,UBL-SR-25,fatal,A,,cac:Delivery,(count(cac:DeliveryParty/cac:PartyName/cbc:Name) <= 1)
+EN16931-UBL,UBL-SR-30,fatal,A,,cac:AllowanceCharge[cbc:ChargeIndicator = false()],(count(cbc:AllowanceChargeReason) <= 1)
+EN16931-UBL,UBL-SR-31,fatal,A,,cac:AllowanceCharge[cbc:ChargeIndicator = true()],(count(cbc:AllowanceChargeReason) <= 1)
+EN16931-UBL,UBL-SR-53,fatal,B,exists/empty,cac:PartyTaxScheme,exists(cac:TaxScheme/cbc:ID) and exists(cbc:CompanyID)
+EN16931-UBL,UBL-CR-001,warning,A,,/ubl:Invoice | /cn:CreditNote,not(ext:UBLExtensions)
+EN16931-UBL,UBL-CR-002,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:UBLVersionID) or cbc:UBLVersionID = '2.1'
+EN16931-UBL,UBL-CR-003,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:ProfileExecutionID)
+EN16931-UBL,UBL-CR-004,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:CopyIndicator)
+EN16931-UBL,UBL-CR-005,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:UUID)
+EN16931-UBL,UBL-CR-006,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:IssueTime)
+EN16931-UBL,UBL-CR-007,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:PricingCurrencyCode)
+EN16931-UBL,UBL-CR-008,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:PaymentCurrencyCode)
+EN16931-UBL,UBL-CR-009,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:PaymentAlternativeCurrencyCode)
+EN16931-UBL,UBL-CR-010,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:AccountingCostCode)
+EN16931-UBL,UBL-CR-011,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:LineCountNumeric)
+EN16931-UBL,UBL-CR-012,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:InvoicePeriod/cbc:StartTime)
+EN16931-UBL,UBL-CR-013,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:InvoicePeriod/cbc:EndTime)
+EN16931-UBL,UBL-CR-014,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:InvoicePeriod/cbc:DurationMeasure)
+EN16931-UBL,UBL-CR-015,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:InvoicePeriod/cbc:Description)
+EN16931-UBL,UBL-CR-016,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OrderReference/cbc:CopyIndicator)
+EN16931-UBL,UBL-CR-017,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OrderReference/cbc:UUID)
+EN16931-UBL,UBL-CR-018,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OrderReference/cbc:IssueDate)
+EN16931-UBL,UBL-CR-019,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OrderReference/cbc:IssueTime)
+EN16931-UBL,UBL-CR-020,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OrderReference/cbc:CustomerReference)
+EN16931-UBL,UBL-CR-021,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OrderReference/cbc:OrderTypeCode)
+EN16931-UBL,UBL-CR-022,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OrderReference/cac:DocumentReference)
+EN16931-UBL,UBL-CR-023,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:CopyIndicator)
+EN16931-UBL,UBL-CR-024,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:UUID)
+EN16931-UBL,UBL-CR-025,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueTime)
+EN16931-UBL,UBL-CR-026,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentTypeCode)
+EN16931-UBL,UBL-CR-027,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentType)
+EN16931-UBL,UBL-CR-028,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:XPath)
+EN16931-UBL,UBL-CR-029,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:LanguageID)
+EN16931-UBL,UBL-CR-030,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:LocaleCode)
+EN16931-UBL,UBL-CR-031,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:VersionID)
+EN16931-UBL,UBL-CR-032,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentStatusCode)
+EN16931-UBL,UBL-CR-033,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentDescription)
+EN16931-UBL,UBL-CR-034,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cac:Attachment)
+EN16931-UBL,UBL-CR-035,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-036,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cac:IssuerParty)
+EN16931-UBL,UBL-CR-037,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:InvoiceDocumentReference/cac:ResultOfVerification)
+EN16931-UBL,UBL-CR-038,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:SelfBilledInvoiceDocumentReference)
+EN16931-UBL,UBL-CR-039,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:CreditNoteDocumentReference)
+EN16931-UBL,UBL-CR-040,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:SelfBilledCreditNoteDocumentReference)
+EN16931-UBL,UBL-CR-041,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:DebitNoteDocumentReference)
+EN16931-UBL,UBL-CR-042,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:ReminderDocumentReference)
+EN16931-UBL,UBL-CR-043,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:AdditionalDocumentReference)
+EN16931-UBL,UBL-CR-044,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BillingReference/cac:BillingReferenceLine)
+EN16931-UBL,UBL-CR-045,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:CopyIndicator)
+EN16931-UBL,UBL-CR-046,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:UUID)
+EN16931-UBL,UBL-CR-047,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:IssueDate)
+EN16931-UBL,UBL-CR-048,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:IssueTime)
+EN16931-UBL,UBL-CR-049,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:DocumentTypeCode)
+EN16931-UBL,UBL-CR-050,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:DocumentType)
+EN16931-UBL,UBL-CR-051,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:XPath)
+EN16931-UBL,UBL-CR-052,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:LanguageID)
+EN16931-UBL,UBL-CR-053,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:LocaleCode)
+EN16931-UBL,UBL-CR-054,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:VersionID)
+EN16931-UBL,UBL-CR-055,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:DocumentStatusCode)
+EN16931-UBL,UBL-CR-056,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cbc:DocumentDescription)
+EN16931-UBL,UBL-CR-057,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cac:Attachment)
+EN16931-UBL,UBL-CR-058,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-059,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cac:IssuerParty)
+EN16931-UBL,UBL-CR-060,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DespatchDocumentReference/cac:ResultOfVerification)
+EN16931-UBL,UBL-CR-061,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:CopyIndicator)
+EN16931-UBL,UBL-CR-062,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:UUID)
+EN16931-UBL,UBL-CR-063,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:IssueDate)
+EN16931-UBL,UBL-CR-064,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:IssueTime)
+EN16931-UBL,UBL-CR-065,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:DocumentTypeCode)
+EN16931-UBL,UBL-CR-066,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:DocumentType)
+EN16931-UBL,UBL-CR-067,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:XPath)
+EN16931-UBL,UBL-CR-068,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:LanguageID)
+EN16931-UBL,UBL-CR-069,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:LocaleCode)
+EN16931-UBL,UBL-CR-070,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:VersionID)
+EN16931-UBL,UBL-CR-071,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:DocumentStatusCode)
+EN16931-UBL,UBL-CR-072,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cbc:DocumentDescription)
+EN16931-UBL,UBL-CR-073,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cac:Attachment)
+EN16931-UBL,UBL-CR-074,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-075,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cac:IssuerParty)
+EN16931-UBL,UBL-CR-076,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ReceiptDocumentReference/cac:ResultOfVerification)
+EN16931-UBL,UBL-CR-077,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:StatementDocumentReference)
+EN16931-UBL,UBL-CR-078,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:CopyIndicator)
+EN16931-UBL,UBL-CR-079,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:UUID)
+EN16931-UBL,UBL-CR-080,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:IssueDate)
+EN16931-UBL,UBL-CR-081,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:IssueTime)
+EN16931-UBL,UBL-CR-082,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:DocumentTypeCode)
+EN16931-UBL,UBL-CR-083,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:DocumentType)
+EN16931-UBL,UBL-CR-084,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:XPath)
+EN16931-UBL,UBL-CR-085,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:LanguageID)
+EN16931-UBL,UBL-CR-086,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:LocaleCode)
+EN16931-UBL,UBL-CR-087,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:VersionID)
+EN16931-UBL,UBL-CR-088,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:DocumentStatusCode)
+EN16931-UBL,UBL-CR-089,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cbc:DocumentDescription)
+EN16931-UBL,UBL-CR-090,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cac:Attachment)
+EN16931-UBL,UBL-CR-091,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-092,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cac:IssuerParty)
+EN16931-UBL,UBL-CR-093,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:OriginatorDocumentReference/cac:ResultOfVerification)
+EN16931-UBL,UBL-CR-094,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:CopyIndicator)
+EN16931-UBL,UBL-CR-095,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:UUID)
+EN16931-UBL,UBL-CR-096,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:IssueDate)
+EN16931-UBL,UBL-CR-097,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:IssueTime)
+EN16931-UBL,UBL-CR-098,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:DocumentTypeCode)
+EN16931-UBL,UBL-CR-099,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:DocumentType)
+EN16931-UBL,UBL-CR-100,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:XPath)
+EN16931-UBL,UBL-CR-101,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:LanguageID)
+EN16931-UBL,UBL-CR-102,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:LocaleCode)
+EN16931-UBL,UBL-CR-103,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:VersionID)
+EN16931-UBL,UBL-CR-104,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:DocumentStatusCode)
+EN16931-UBL,UBL-CR-105,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cbc:DocumentDescription)
+EN16931-UBL,UBL-CR-106,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cac:Attachment)
+EN16931-UBL,UBL-CR-107,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-108,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cac:IssuerParty)
+EN16931-UBL,UBL-CR-109,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ContractDocumentReference/cac:ResultOfVerification)
+EN16931-UBL,UBL-CR-110,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:CopyIndicator)
+EN16931-UBL,UBL-CR-111,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:UUID)
+EN16931-UBL,UBL-CR-112,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:IssueDate)
+EN16931-UBL,UBL-CR-113,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:IssueTime)
+EN16931-UBL,UBL-CR-114,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:DocumentType)
+EN16931-UBL,UBL-CR-115,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:XPath)
+EN16931-UBL,UBL-CR-116,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:LanguageID)
+EN16931-UBL,UBL-CR-117,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:LocaleCode)
+EN16931-UBL,UBL-CR-118,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:VersionID)
+EN16931-UBL,UBL-CR-119,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:DocumentStatusCode)
+EN16931-UBL,UBL-CR-121,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:DocumentHash)
+EN16931-UBL,UBL-CR-122,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:HashAlgorithmMethod)
+EN16931-UBL,UBL-CR-123,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:ExpiryDate)
+EN16931-UBL,UBL-CR-124,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:ExpiryTime)
+EN16931-UBL,UBL-CR-125,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:MimeCode)
+EN16931-UBL,UBL-CR-126,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:FormatCode)
+EN16931-UBL,UBL-CR-127,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:EncodingCode)
+EN16931-UBL,UBL-CR-128,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:CharacterSetCode)
+EN16931-UBL,UBL-CR-129,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:FileName)
+EN16931-UBL,UBL-CR-130,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:Description)
+EN16931-UBL,UBL-CR-131,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-132,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:IssuerParty)
+EN16931-UBL,UBL-CR-133,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cac:ResultOfVerification)
+EN16931-UBL,UBL-CR-134,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ProjectReference/cbc:UUID)
+EN16931-UBL,UBL-CR-135,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ProjectReference/cbc:IssueDate)
+EN16931-UBL,UBL-CR-136,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:ProjectReference/cac:WorkPhaseReference)
+EN16931-UBL,UBL-CR-137,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Signature)
+EN16931-UBL,UBL-CR-138,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cbc:CustomerAssignedAccountID)
+EN16931-UBL,UBL-CR-139,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cbc:AdditionalAccountID)
+EN16931-UBL,UBL-CR-140,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cbc:DataSendingCapability)
+EN16931-UBL,UBL-CR-141,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cbc:MarkCareIndicator)
+EN16931-UBL,UBL-CR-142,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cbc:MarkAttentionIndicator)
+EN16931-UBL,UBL-CR-143,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cbc:WebsiteURI)
+EN16931-UBL,UBL-CR-144,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cbc:LogoReferenceID)
+EN16931-UBL,UBL-CR-145,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cbc:IndustryClassificationCode)
+EN16931-UBL,UBL-CR-146,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:Language)
+EN16931-UBL,UBL-CR-147,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:ID)
+EN16931-UBL,UBL-CR-148,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AddressTypeCode)
+EN16931-UBL,UBL-CR-149,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AddressFormatCode)
+EN16931-UBL,UBL-CR-150,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Postbox)
+EN16931-UBL,UBL-CR-151,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Floor)
+EN16931-UBL,UBL-CR-152,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Room)
+EN16931-UBL,UBL-CR-153,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:BlockName)
+EN16931-UBL,UBL-CR-154,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:BuildingName)
+EN16931-UBL,UBL-CR-155,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber)
+EN16931-UBL,UBL-CR-156,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:InhouseMail)
+EN16931-UBL,UBL-CR-157,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Department)
+EN16931-UBL,UBL-CR-158,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:MarkAttention)
+EN16931-UBL,UBL-CR-159,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:MarkCare)
+EN16931-UBL,UBL-CR-160,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification)
+EN16931-UBL,UBL-CR-161,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName)
+EN16931-UBL,UBL-CR-162,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentityCode)
+EN16931-UBL,UBL-CR-163,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Region)
+EN16931-UBL,UBL-CR-164,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:District)
+EN16931-UBL,UBL-CR-165,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:TimezoneOffset)
+EN16931-UBL,UBL-CR-166,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:Name)
+EN16931-UBL,UBL-CR-167,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:LocationCoordinate)
+EN16931-UBL,UBL-CR-168,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PhysicalLocation)
+EN16931-UBL,UBL-CR-169,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:RegistrationName)
+EN16931-UBL,UBL-CR-170,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:TaxLevelCode)
+EN16931-UBL,UBL-CR-171,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:ExemptionReasonCode)
+EN16931-UBL,UBL-CR-172,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:ExemptionReason)
+EN16931-UBL,UBL-CR-173,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:RegistrationAddress)
+EN16931-UBL,UBL-CR-174,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:Name)
+EN16931-UBL,UBL-CR-175,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:TaxTypeCode)
+EN16931-UBL,UBL-CR-176,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:CurrencyCode)
+EN16931-UBL,UBL-CR-177,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cac:JurisdictionRegionAddress)
+EN16931-UBL,UBL-CR-178,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationDate)
+EN16931-UBL,UBL-CR-179,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationExpirationDate)
+EN16931-UBL,UBL-CR-180,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalFormCode)
+EN16931-UBL,UBL-CR-181,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:SoleProprietorshipIndicator)
+EN16931-UBL,UBL-CR-182,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLiquidationStatusCode)
+EN16931-UBL,UBL-CR-183,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CorporateStockAmount)
+EN16931-UBL,UBL-CR-184,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:FullyPaidSharesIndicator)
+EN16931-UBL,UBL-CR-185,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cac:RegistrationAddress)
+EN16931-UBL,UBL-CR-186,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cac:CorporateRegistrationScheme)
+EN16931-UBL,UBL-CR-187,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cac:HeadOfficeParty)
+EN16931-UBL,UBL-CR-188,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cac:ShareholderParty)
+EN16931-UBL,UBL-CR-189,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ID)
+EN16931-UBL,UBL-CR-190,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telefax)
+EN16931-UBL,UBL-CR-191,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Note)
+EN16931-UBL,UBL-CR-192,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:Contact/cac:OtherCommunication)
+EN16931-UBL,UBL-CR-193,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:Person)
+EN16931-UBL,UBL-CR-194,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:AgentParty)
+EN16931-UBL,UBL-CR-195,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:ServiceProviderParty)
+EN16931-UBL,UBL-CR-196,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:PowerOfAttorney)
+EN16931-UBL,UBL-CR-197,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:Party/cac:FinancialAccount)
+EN16931-UBL,UBL-CR-198,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:DespatchContact)
+EN16931-UBL,UBL-CR-199,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:AccountingContact)
+EN16931-UBL,UBL-CR-200,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingSupplierParty/cac:SellerContact)
+EN16931-UBL,UBL-CR-201,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cbc:CustomerAssignedAccountID)
+EN16931-UBL,UBL-CR-202,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cbc:SupplierAssignedAccountID)
+EN16931-UBL,UBL-CR-203,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cbc:AdditionalAccountID)
+EN16931-UBL,UBL-CR-204,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cbc:MarkCareIndicator)
+EN16931-UBL,UBL-CR-205,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cbc:MarkAttentionIndicator)
+EN16931-UBL,UBL-CR-206,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cbc:WebsiteURI)
+EN16931-UBL,UBL-CR-207,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cbc:LogoReferenceID)
+EN16931-UBL,UBL-CR-208,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cbc:IndustryClassificationCode)
+EN16931-UBL,UBL-CR-209,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:Language)
+EN16931-UBL,UBL-CR-210,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:ID)
+EN16931-UBL,UBL-CR-211,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AddressTypeCode)
+EN16931-UBL,UBL-CR-212,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AddressFormatCode)
+EN16931-UBL,UBL-CR-213,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Postbox)
+EN16931-UBL,UBL-CR-214,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Floor)
+EN16931-UBL,UBL-CR-215,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Room)
+EN16931-UBL,UBL-CR-216,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BlockName)
+EN16931-UBL,UBL-CR-217,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BuildingName)
+EN16931-UBL,UBL-CR-218,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber)
+EN16931-UBL,UBL-CR-219,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:InhouseMail)
+EN16931-UBL,UBL-CR-220,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Department)
+EN16931-UBL,UBL-CR-221,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:MarkAttention)
+EN16931-UBL,UBL-CR-222,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:MarkCare)
+EN16931-UBL,UBL-CR-223,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification)
+EN16931-UBL,UBL-CR-224,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName)
+EN16931-UBL,UBL-CR-225,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentityCode)
+EN16931-UBL,UBL-CR-226,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Region)
+EN16931-UBL,UBL-CR-227,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:District)
+EN16931-UBL,UBL-CR-228,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:TimezoneOffset)
+EN16931-UBL,UBL-CR-229,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:Name)
+EN16931-UBL,UBL-CR-230,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:LocationCoordinate)
+EN16931-UBL,UBL-CR-231,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PhysicalLocation)
+EN16931-UBL,UBL-CR-232,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:RegistrationName)
+EN16931-UBL,UBL-CR-233,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:TaxLevelCode)
+EN16931-UBL,UBL-CR-234,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:ExemptionReasonCode)
+EN16931-UBL,UBL-CR-235,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:ExemptionReason)
+EN16931-UBL,UBL-CR-236,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:RegistrationAddress)
+EN16931-UBL,UBL-CR-237,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:Name)
+EN16931-UBL,UBL-CR-238,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:TaxTypeCode)
+EN16931-UBL,UBL-CR-239,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:CurrencyCode)
+EN16931-UBL,UBL-CR-240,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cac:JurisdictionRegionAddress)
+EN16931-UBL,UBL-CR-241,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationDate)
+EN16931-UBL,UBL-CR-242,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationExpirationDate)
+EN16931-UBL,UBL-CR-243,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalFormCode)
+EN16931-UBL,UBL-CR-244,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalForm)
+EN16931-UBL,UBL-CR-245,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:SoleProprietorshipIndicator)
+EN16931-UBL,UBL-CR-246,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLiquidationStatusCode)
+EN16931-UBL,UBL-CR-247,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CorporateStockAmount)
+EN16931-UBL,UBL-CR-248,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:FullyPaidSharesIndicator)
+EN16931-UBL,UBL-CR-249,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:RegistrationAddress)
+EN16931-UBL,UBL-CR-250,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:CorporateRegistrationScheme)
+EN16931-UBL,UBL-CR-251,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:HeadOfficeParty)
+EN16931-UBL,UBL-CR-252,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:ShareholderParty)
+EN16931-UBL,UBL-CR-253,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ID)
+EN16931-UBL,UBL-CR-254,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telefax)
+EN16931-UBL,UBL-CR-255,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Note)
+EN16931-UBL,UBL-CR-256,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:Contact/cac:OtherCommunication)
+EN16931-UBL,UBL-CR-257,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:Person)
+EN16931-UBL,UBL-CR-258,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:AgentParty)
+EN16931-UBL,UBL-CR-259,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:ServiceProviderParty)
+EN16931-UBL,UBL-CR-260,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:PowerOfAttorney)
+EN16931-UBL,UBL-CR-261,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:Party/cac:FinancialAccount)
+EN16931-UBL,UBL-CR-262,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:DeliveryContact)
+EN16931-UBL,UBL-CR-263,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:AccountingContact)
+EN16931-UBL,UBL-CR-264,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AccountingCustomerParty/cac:BuyerContact)
+EN16931-UBL,UBL-CR-265,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cbc:MarkCareIndicator)
+EN16931-UBL,UBL-CR-266,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cbc:MarkAttentionIndicator)
+EN16931-UBL,UBL-CR-267,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cbc:WebsiteURI)
+EN16931-UBL,UBL-CR-268,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cbc:LogoReferenceID)
+EN16931-UBL,UBL-CR-269,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cbc:EndpointID)
+EN16931-UBL,UBL-CR-270,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cbc:IndustryClassificationCode)
+EN16931-UBL,UBL-CR-271,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:Language)
+EN16931-UBL,UBL-CR-272,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PostalAddress)
+EN16931-UBL,UBL-CR-273,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PhysicalLocation)
+EN16931-UBL,UBL-CR-274,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyTaxScheme)
+EN16931-UBL,UBL-CR-275,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cbc:RegistrationName)
+EN16931-UBL,UBL-CR-276,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cbc:RegistrationDate)
+EN16931-UBL,UBL-CR-277,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cbc:RegistrationExpirationDate)
+EN16931-UBL,UBL-CR-278,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyLegalFormCode)
+EN16931-UBL,UBL-CR-279,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyLegalForm)
+EN16931-UBL,UBL-CR-280,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cbc:SoleProprietorshipIndicator)
+EN16931-UBL,UBL-CR-281,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyLiquidationStatusCode)
+EN16931-UBL,UBL-CR-282,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cbc:CorporateStockAmount)
+EN16931-UBL,UBL-CR-283,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cbc:FullyPaidSharesIndicator)
+EN16931-UBL,UBL-CR-284,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cac:RegistrationAddress)
+EN16931-UBL,UBL-CR-285,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cac:CorporateRegistrationScheme)
+EN16931-UBL,UBL-CR-286,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cac:HeadOfficeParty)
+EN16931-UBL,UBL-CR-287,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PartyLegalEntity/cac:ShareholderParty)
+EN16931-UBL,UBL-CR-288,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:Contact)
+EN16931-UBL,UBL-CR-289,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:Person)
+EN16931-UBL,UBL-CR-290,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:AgentParty)
+EN16931-UBL,UBL-CR-291,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:ServiceProviderParty)
+EN16931-UBL,UBL-CR-292,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:PowerOfAttorney)
+EN16931-UBL,UBL-CR-293,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PayeeParty/cac:FinancialAccount)
+EN16931-UBL,UBL-CR-294,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:BuyerCustomerParty)
+EN16931-UBL,UBL-CR-295,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:SellerSupplierParty)
+EN16931-UBL,UBL-CR-296,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cbc:MarkCareIndicator)
+EN16931-UBL,UBL-CR-297,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cbc:MarkAttentionIndicator)
+EN16931-UBL,UBL-CR-298,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cbc:WebsiteURI)
+EN16931-UBL,UBL-CR-299,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cbc:LogoReferenceID)
+EN16931-UBL,UBL-CR-300,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cbc:EndpointID)
+EN16931-UBL,UBL-CR-301,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cbc:IndustryClassificationCode)
+EN16931-UBL,UBL-CR-302,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyIdentification)
+EN16931-UBL,UBL-CR-303,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:Language)
+EN16931-UBL,UBL-CR-304,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:ID)
+EN16931-UBL,UBL-CR-305,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AddressTypeCode)
+EN16931-UBL,UBL-CR-306,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AddressFormatCode)
+EN16931-UBL,UBL-CR-307,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Postbox)
+EN16931-UBL,UBL-CR-308,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Floor)
+EN16931-UBL,UBL-CR-309,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Room)
+EN16931-UBL,UBL-CR-310,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:BlockName)
+EN16931-UBL,UBL-CR-311,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:BuildingName)
+EN16931-UBL,UBL-CR-312,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:BuildingNumber)
+EN16931-UBL,UBL-CR-313,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:InhouseMail)
+EN16931-UBL,UBL-CR-314,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Department)
+EN16931-UBL,UBL-CR-315,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:MarkAttention)
+EN16931-UBL,UBL-CR-316,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:MarkCare)
+EN16931-UBL,UBL-CR-317,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:PlotIdentification)
+EN16931-UBL,UBL-CR-318,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CitySubdivisionName)
+EN16931-UBL,UBL-CR-319,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CountrySubentityCode)
+EN16931-UBL,UBL-CR-320,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Region)
+EN16931-UBL,UBL-CR-321,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:District)
+EN16931-UBL,UBL-CR-322,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cbc:TimezoneOffset)
+EN16931-UBL,UBL-CR-323,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:Name)
+EN16931-UBL,UBL-CR-324,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PostalAddress/cac:LocationCoordinate)
+EN16931-UBL,UBL-CR-325,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PhysicalLocation)
+EN16931-UBL,UBL-CR-326,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:RegistrationName)
+EN16931-UBL,UBL-CR-327,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:TaxLevelCode)
+EN16931-UBL,UBL-CR-328,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:ExemptionReasonCode)
+EN16931-UBL,UBL-CR-329,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:ExemptionReason)
+EN16931-UBL,UBL-CR-330,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:RegistrationAddress)
+EN16931-UBL,UBL-CR-331,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cbc:Name)
+EN16931-UBL,UBL-CR-332,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cbc:TaxTypeCode)
+EN16931-UBL,UBL-CR-333,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cbc:CurrencyCode)
+EN16931-UBL,UBL-CR-334,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cac:JurisdictionRegionAddress)
+EN16931-UBL,UBL-CR-335,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PartyLegalEntity)
+EN16931-UBL,UBL-CR-336,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:Contact)
+EN16931-UBL,UBL-CR-337,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:Person)
+EN16931-UBL,UBL-CR-338,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:AgentParty)
+EN16931-UBL,UBL-CR-339,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:ServiceProviderParty)
+EN16931-UBL,UBL-CR-340,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:PowerOfAttorney)
+EN16931-UBL,UBL-CR-341,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxRepresentativeParty/cac:FinancialAccount)
+EN16931-UBL,UBL-CR-342,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cbc:ID)
+EN16931-UBL,UBL-CR-343,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cbc:Quantity)
+EN16931-UBL,UBL-CR-344,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cbc:MinimumQuantity)
+EN16931-UBL,UBL-CR-345,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cbc:MaximumQuantity)
+EN16931-UBL,UBL-CR-346,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cbc:ActualDeliveryTime)
+EN16931-UBL,UBL-CR-347,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cbc:LatestDeliveryDate)
+EN16931-UBL,UBL-CR-348,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cbc:LatestDeliveryTime)
+EN16931-UBL,UBL-CR-349,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cbc:ReleaseID)
+EN16931-UBL,UBL-CR-350,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cbc:TrackingID)
+EN16931-UBL,UBL-CR-351,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cbc:Description)
+EN16931-UBL,UBL-CR-352,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cbc:Conditions)
+EN16931-UBL,UBL-CR-353,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cbc:CountrySubentity)
+EN16931-UBL,UBL-CR-354,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cbc:CountrySubentityCode)
+EN16931-UBL,UBL-CR-355,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cbc:LocationTypeCode)
+EN16931-UBL,UBL-CR-356,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cbc:InformationURI)
+EN16931-UBL,UBL-CR-357,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cbc:Name)
+EN16931-UBL,UBL-CR-358,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-359,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:ID)
+EN16931-UBL,UBL-CR-360,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AddressTypeCode)
+EN16931-UBL,UBL-CR-361,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AddressFormatCode)
+EN16931-UBL,UBL-CR-362,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Postbox)
+EN16931-UBL,UBL-CR-363,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Floor)
+EN16931-UBL,UBL-CR-364,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Room)
+EN16931-UBL,UBL-CR-365,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:BlockName)
+EN16931-UBL,UBL-CR-366,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:BuildingName)
+EN16931-UBL,UBL-CR-367,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:BuildingNumber)
+EN16931-UBL,UBL-CR-368,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:InhouseMail)
+EN16931-UBL,UBL-CR-369,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Department)
+EN16931-UBL,UBL-CR-370,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:MarkAttention)
+EN16931-UBL,UBL-CR-371,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:MarkCare)
+EN16931-UBL,UBL-CR-372,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PlotIdentification)
+EN16931-UBL,UBL-CR-373,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CitySubdivisionName)
+EN16931-UBL,UBL-CR-374,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CountrySubentityCode)
+EN16931-UBL,UBL-CR-375,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Region)
+EN16931-UBL,UBL-CR-376,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:District)
+EN16931-UBL,UBL-CR-377,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:TimezoneOffset)
+EN16931-UBL,UBL-CR-378,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:Name)
+EN16931-UBL,UBL-CR-379,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:Address/cac:LocationCoordinate)
+EN16931-UBL,UBL-CR-380,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:SubsidiaryLocation)
+EN16931-UBL,UBL-CR-381,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryLocation/cac:LocationCoordinate)
+EN16931-UBL,UBL-CR-382,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:AlternativeDeliveryLocation)
+EN16931-UBL,UBL-CR-383,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:RequestedDeliveryPeriod)
+EN16931-UBL,UBL-CR-384,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:EstimatedDeliveryPeriod)
+EN16931-UBL,UBL-CR-385,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:CarrierParty)
+EN16931-UBL,UBL-CR-386,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cbc:MarkCareIndicator)
+EN16931-UBL,UBL-CR-387,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cbc:MarkAttentionIndicator)
+EN16931-UBL,UBL-CR-388,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cbc:WebsiteURI)
+EN16931-UBL,UBL-CR-389,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cbc:LogoReferenceID)
+EN16931-UBL,UBL-CR-390,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cbc:EndpointID)
+EN16931-UBL,UBL-CR-391,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cbc:IndustryClassificationCode)
+EN16931-UBL,UBL-CR-392,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:PartyIdentification)
+EN16931-UBL,UBL-CR-393,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:Language)
+EN16931-UBL,UBL-CR-394,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:PostalAddress)
+EN16931-UBL,UBL-CR-395,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:PhysicalLocation)
+EN16931-UBL,UBL-CR-396,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:PartyTaxScheme)
+EN16931-UBL,UBL-CR-397,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:PartyLegalEntity)
+EN16931-UBL,UBL-CR-398,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:Contact)
+EN16931-UBL,UBL-CR-399,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:Person)
+EN16931-UBL,UBL-CR-400,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:AgentParty)
+EN16931-UBL,UBL-CR-401,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:ServiceProviderParty)
+EN16931-UBL,UBL-CR-402,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:PowerOfAttorney)
+EN16931-UBL,UBL-CR-403,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryParty/cac:FinancialAccount)
+EN16931-UBL,UBL-CR-404,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:NotifyParty)
+EN16931-UBL,UBL-CR-405,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:Despatch)
+EN16931-UBL,UBL-CR-406,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryTerms)
+EN16931-UBL,UBL-CR-407,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:MinimumDeliveryUnit)
+EN16931-UBL,UBL-CR-408,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:MaximumDeliveryUnit)
+EN16931-UBL,UBL-CR-409,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:Shipment)
+EN16931-UBL,UBL-CR-410,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:DeliveryTerms)
+EN16931-UBL,UBL-CR-411,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cbc:ID)
+EN16931-UBL,UBL-CR-412,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cbc:PaymentDueDate) or ../cn:CreditNote
+EN16931-UBL,UBL-CR-413,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cbc:PaymentChannelCode)
+EN16931-UBL,UBL-CR-414,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cbc:InstructionID)
+EN16931-UBL,UBL-CR-415,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:CardAccount/cbc:CardTypeCode)
+EN16931-UBL,UBL-CR-416,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:CardAccount/cbc:ValidityStartDate)
+EN16931-UBL,UBL-CR-417,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:CardAccount/cbc:ExpiryDate)
+EN16931-UBL,UBL-CR-418,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:CardAccount/cbc:IssuerID)
+EN16931-UBL,UBL-CR-419,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:CardAccount/cbc:IssueNumberID)
+EN16931-UBL,UBL-CR-420,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:CardAccount/cbc:CV2ID)
+EN16931-UBL,UBL-CR-421,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:CardAccount/cbc:CardChipCode)
+EN16931-UBL,UBL-CR-422,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:CardAccount/cbc:ChipApplicationID)
+EN16931-UBL,UBL-CR-424,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:AliasName)
+EN16931-UBL,UBL-CR-425,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:AccountTypeCode)
+EN16931-UBL,UBL-CR-426,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:AccountFormatCode)
+EN16931-UBL,UBL-CR-427,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:CurrencyCode)
+EN16931-UBL,UBL-CR-428,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:PaymentNote)
+EN16931-UBL,UBL-CR-429,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:Name)
+EN16931-UBL,UBL-CR-430,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cac:FinancialInstitution/cbc:Name)
+EN16931-UBL,UBL-CR-431,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cac:FinancialInstitution/cac:Address)
+EN16931-UBL,UBL-CR-432,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cac:Address)
+EN16931-UBL,UBL-CR-433,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cac:Country)
+EN16931-UBL,UBL-CR-434,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:CreditAccount)
+EN16931-UBL,UBL-CR-435,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cbc:MandateTypeCode)
+EN16931-UBL,UBL-CR-436,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cbc:MaximumPaymentInstructionsNumeric)
+EN16931-UBL,UBL-CR-437,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cbc:MaximumPaidAmount)
+EN16931-UBL,UBL-CR-438,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cbc:SignatureID)
+EN16931-UBL,UBL-CR-439,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PayerParty)
+EN16931-UBL,UBL-CR-440,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:Name)
+EN16931-UBL,UBL-CR-441,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:AliasName)
+EN16931-UBL,UBL-CR-442,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:AccountTypeCode)
+EN16931-UBL,UBL-CR-443,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:AccountFormatCode)
+EN16931-UBL,UBL-CR-444,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:CurrencyCode)
+EN16931-UBL,UBL-CR-445,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:PaymentNote)
+EN16931-UBL,UBL-CR-446,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cac:FinancialInstitutionBranch)
+EN16931-UBL,UBL-CR-447,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cac:Country)
+EN16931-UBL,UBL-CR-448,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-449,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:PaymentReversalPeriod)
+EN16931-UBL,UBL-CR-450,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate/cac:Clause)
+EN16931-UBL,UBL-CR-451,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:TradeFinancing)
+EN16931-UBL,UBL-CR-452,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:ID)
+EN16931-UBL,UBL-CR-453,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:PaymentMeansID)
+EN16931-UBL,UBL-CR-454,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:PrepaidPaymentReferenceID)
+EN16931-UBL,UBL-CR-455,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:ReferenceEventCode)
+EN16931-UBL,UBL-CR-456,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:SettlementDiscountPercent)
+EN16931-UBL,UBL-CR-457,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:PenaltySurchargePercent)
+EN16931-UBL,UBL-CR-458,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:PaymentPercent)
+EN16931-UBL,UBL-CR-459,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:Amount)
+EN16931-UBL,UBL-CR-460,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:SettlementDiscountAmount)
+EN16931-UBL,UBL-CR-461,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:PenaltyAmount)
+EN16931-UBL,UBL-CR-462,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:PaymentTermsDetailsURI)
+EN16931-UBL,UBL-CR-463,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:PaymentDueDate)
+EN16931-UBL,UBL-CR-464,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:InstallmentDueDate)
+EN16931-UBL,UBL-CR-465,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cbc:InvoicingPartyReference)
+EN16931-UBL,UBL-CR-466,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cac:SettlementPeriod)
+EN16931-UBL,UBL-CR-467,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cac:PenaltyPeriod)
+EN16931-UBL,UBL-CR-468,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cac:ExchangeRate)
+EN16931-UBL,UBL-CR-469,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentTerms/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-470,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PrepaidPayment)
+EN16931-UBL,UBL-CR-471,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cbc:ID)
+EN16931-UBL,UBL-CR-472,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cbc:PrepaidIndicator)
+EN16931-UBL,UBL-CR-473,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cbc:SequenceNumeric)
+EN16931-UBL,UBL-CR-474,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cbc:AccountingCostCode)
+EN16931-UBL,UBL-CR-475,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cbc:AccountingCost)
+EN16931-UBL,UBL-CR-476,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cbc:PerUnitAmount)
+EN16931-UBL,UBL-CR-477,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cbc:Name)
+EN16931-UBL,UBL-CR-478,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cbc:BaseUnitMeasure)
+EN16931-UBL,UBL-CR-479,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cbc:PerUnitAmount)
+EN16931-UBL,UBL-CR-480,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cbc:TaxExemptionReasonCode)
+EN16931-UBL,UBL-CR-481,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cbc:TaxExemptionReason)
+EN16931-UBL,UBL-CR-482,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cbc:TierRange)
+EN16931-UBL,UBL-CR-483,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cbc:TierRatePercent)
+EN16931-UBL,UBL-CR-484,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:Name)
+EN16931-UBL,UBL-CR-485,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode)
+EN16931-UBL,UBL-CR-486,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:CurrencyCode)
+EN16931-UBL,UBL-CR-487,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cac:JurisdictionRegionAddress)
+EN16931-UBL,UBL-CR-488,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:TaxTotal)
+EN16931-UBL,UBL-CR-489,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AllowanceCharge/cac:PaymentMeans)
+EN16931-UBL,UBL-CR-490,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxExchangeRate)
+EN16931-UBL,UBL-CR-491,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PricingExchangeRate)
+EN16931-UBL,UBL-CR-492,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentExchangeRate)
+EN16931-UBL,UBL-CR-493,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentAlternativeExchangeRate)
+EN16931-UBL,UBL-CR-494,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cbc:RoundingAmount)
+EN16931-UBL,UBL-CR-495,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cbc:TaxEvidenceIndicator)
+EN16931-UBL,UBL-CR-496,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cbc:TaxIncludedIndicator)
+EN16931-UBL,UBL-CR-497,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cbc:CalculationSequenceNumeric)
+EN16931-UBL,UBL-CR-498,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cbc:TransactionCurrencyTaxAmount)
+EN16931-UBL,UBL-CR-499,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cbc:Percent)
+EN16931-UBL,UBL-CR-500,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cbc:BaseUnitMeasure)
+EN16931-UBL,UBL-CR-501,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cbc:PerUnitAmount)
+EN16931-UBL,UBL-CR-502,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cbc:TierRange)
+EN16931-UBL,UBL-CR-503,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cbc:TierRatePercent)
+EN16931-UBL,UBL-CR-504,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Name)
+EN16931-UBL,UBL-CR-505,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:BaseUnitMeasure)
+EN16931-UBL,UBL-CR-506,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:PerUnitAmount)
+EN16931-UBL,UBL-CR-507,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TierRange)
+EN16931-UBL,UBL-CR-508,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TierRatePercent)
+EN16931-UBL,UBL-CR-509,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:Name)
+EN16931-UBL,UBL-CR-510,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode)
+EN16931-UBL,UBL-CR-511,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:CurrencyCode)
+EN16931-UBL,UBL-CR-512,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cac:JurisdictionRegionAddress)
+EN16931-UBL,UBL-CR-513,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:WithholdingTaxTotal)
+EN16931-UBL,UBL-CR-514,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:LegalMonetaryTotal/cbc:PayableAlternativeAmount)
+EN16931-UBL,UBL-CR-515,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cbc:UUID)
+EN16931-UBL,UBL-CR-516,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cbc:TaxPointDate)
+EN16931-UBL,UBL-CR-517,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cbc:AccountingCostCode)
+EN16931-UBL,UBL-CR-518,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cbc:PaymentPurposeCode)
+EN16931-UBL,UBL-CR-519,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cbc:FreeOfChargeIndicator)
+EN16931-UBL,UBL-CR-520,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:InvoicePeriod/cbc:StartTime)
+EN16931-UBL,UBL-CR-521,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:InvoicePeriod/cbc:EndTime)
+EN16931-UBL,UBL-CR-522,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:InvoicePeriod/cbc:DurationMeasure)
+EN16931-UBL,UBL-CR-523,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:InvoicePeriod/cbc:DescriptionCode)
+EN16931-UBL,UBL-CR-524,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:InvoicePeriod/cbc:Description)
+EN16931-UBL,UBL-CR-525,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:OrderLineReference/cbc:SalesOrderLineID)
+EN16931-UBL,UBL-CR-526,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:OrderLineReference/cbc:UUID)
+EN16931-UBL,UBL-CR-527,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:OrderLineReference/cbc:LineStatusCode)
+EN16931-UBL,UBL-CR-528,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:OrderLineReference/cac:OrderReference)
+EN16931-UBL,UBL-CR-529,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DespatchLineReference)
+EN16931-UBL,UBL-CR-530,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:ReceiptLineReference)
+EN16931-UBL,UBL-CR-531,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:BillingReference)
+EN16931-UBL,UBL-CR-532,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:CopyIndicator)
+EN16931-UBL,UBL-CR-533,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:UUID)
+EN16931-UBL,UBL-CR-534,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:IssueDate)
+EN16931-UBL,UBL-CR-535,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:IssueTime)
+EN16931-UBL,UBL-CR-537,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:DocumentType)
+EN16931-UBL,UBL-CR-538,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:XPath)
+EN16931-UBL,UBL-CR-539,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:LanguageID)
+EN16931-UBL,UBL-CR-540,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:LocaleCode)
+EN16931-UBL,UBL-CR-541,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:VersionID)
+EN16931-UBL,UBL-CR-542,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:DocumentStatusCode)
+EN16931-UBL,UBL-CR-543,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cbc:DocumentDescription)
+EN16931-UBL,UBL-CR-544,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cac:Attachment)
+EN16931-UBL,UBL-CR-545,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cac:ValidityPeriod)
+EN16931-UBL,UBL-CR-546,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cac:IssuerParty)
+EN16931-UBL,UBL-CR-547,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DocumentReference/cac:ResultOfVerification)
+EN16931-UBL,UBL-CR-548,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:PricingReference)
+EN16931-UBL,UBL-CR-549,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:OriginatorParty)
+EN16931-UBL,UBL-CR-550,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Delivery)
+EN16931-UBL,UBL-CR-551,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:PaymentTerms)
+EN16931-UBL,UBL-CR-552,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:AllowanceCharge/cbc:ID)
+EN16931-UBL,UBL-CR-553,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:AllowanceCharge/cbc:PrepaidIndicator)
+EN16931-UBL,UBL-CR-554,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:AllowanceCharge/cbc:SequenceNumeric)
+EN16931-UBL,UBL-CR-555,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:AllowanceCharge/cbc:AccountingCostCode)
+EN16931-UBL,UBL-CR-556,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:AllowanceCharge/cbc:AccountingCost)
+EN16931-UBL,UBL-CR-557,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:AllowanceCharge/cbc:PerUnitAmount)
+EN16931-UBL,UBL-CR-558,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:AllowanceCharge/cac:TaxCategory)
+EN16931-UBL,UBL-CR-559,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:AllowanceCharge/cac:TaxTotal)
+EN16931-UBL,UBL-CR-560,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:AllowanceCharge/cac:PaymentMeans)
+EN16931-UBL,UBL-CR-561,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:TaxTotal)
+EN16931-UBL,UBL-CR-562,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:WithholdingTaxTotal)
+EN16931-UBL,UBL-CR-563,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cbc:PackQuantity)
+EN16931-UBL,UBL-CR-564,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cbc:PackSizeNumeric)
+EN16931-UBL,UBL-CR-565,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cbc:CatalogueIndicator)
+EN16931-UBL,UBL-CR-566,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cbc:HazardousRiskIndicator)
+EN16931-UBL,UBL-CR-567,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cbc:AdditionalInformation)
+EN16931-UBL,UBL-CR-568,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cbc:Keyword)
+EN16931-UBL,UBL-CR-569,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cbc:BrandName)
+EN16931-UBL,UBL-CR-570,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cbc:ModelName)
+EN16931-UBL,UBL-CR-571,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:BuyersItemIdentification/cbc:ExtendedID)
+EN16931-UBL,UBL-CR-572,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:BuyersItemIdentification/cbc:BarcodeSymbologyID)
+EN16931-UBL,UBL-CR-573,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:BuyersItemIdentification/cac:PhysicalAttribute)
+EN16931-UBL,UBL-CR-574,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:BuyersItemIdentification/cac:MeasurementDimension)
+EN16931-UBL,UBL-CR-575,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:BuyersItemIdentification/cac:IssuerParty)
+EN16931-UBL,UBL-CR-576,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:SellersItemIdentification/cbc:ExtendedID)
+EN16931-UBL,UBL-CR-577,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:SellersItemIdentification/cbc:BarcodeSymbologyID)
+EN16931-UBL,UBL-CR-578,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:SellersItemIdentification/cac:PhysicalAttribute)
+EN16931-UBL,UBL-CR-579,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:SellersItemIdentification/cac:MeasurementDimension)
+EN16931-UBL,UBL-CR-580,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:SellersItemIdentification/cac:IssuerParty)
+EN16931-UBL,UBL-CR-581,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ManufacturersItemIdentification)
+EN16931-UBL,UBL-CR-582,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:StandardItemIdentification/cbc:ExtendedID)
+EN16931-UBL,UBL-CR-583,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:StandardItemIdentification/cbc:BarcodeSymbologyID)
+EN16931-UBL,UBL-CR-584,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:StandardItemIdentification/cac:PhysicalAttribute)
+EN16931-UBL,UBL-CR-585,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:StandardItemIdentification/cac:MeasurementDimension)
+EN16931-UBL,UBL-CR-586,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:StandardItemIdentification/cac:IssuerParty)
+EN16931-UBL,UBL-CR-587,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:CatalogueItemIdentification)
+EN16931-UBL,UBL-CR-588,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemIdentification)
+EN16931-UBL,UBL-CR-589,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:CatalogueDocumentReference)
+EN16931-UBL,UBL-CR-590,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ItemSpecificationDocumentReference)
+EN16931-UBL,UBL-CR-591,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:OriginCountry/cbc:Name)
+EN16931-UBL,UBL-CR-592,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:CommodityClassification/cbc:NatureCode)
+EN16931-UBL,UBL-CR-593,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:CommodityClassification/cbc:CargoTypeCode)
+EN16931-UBL,UBL-CR-594,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:CommodityClassification/cbc:CommodityCode)
+EN16931-UBL,UBL-CR-595,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:TransactionConditions)
+EN16931-UBL,UBL-CR-596,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:HazardousItem)
+EN16931-UBL,UBL-CR-597,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cbc:Name)
+EN16931-UBL,UBL-CR-598,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cbc:BaseUnitMeasure)
+EN16931-UBL,UBL-CR-599,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cbc:PerUnitAmount)
+EN16931-UBL,UBL-CR-600,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReasonCode)
+EN16931-UBL,UBL-CR-601,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReason)
+EN16931-UBL,UBL-CR-602,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cbc:TierRange)
+EN16931-UBL,UBL-CR-603,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cbc:TierRatePercent)
+EN16931-UBL,UBL-CR-604,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:Name)
+EN16931-UBL,UBL-CR-605,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:TaxTypeCode)
+EN16931-UBL,UBL-CR-606,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:CurrencyCode)
+EN16931-UBL,UBL-CR-607,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cac:JurisdictionRegionAddress)
+EN16931-UBL,UBL-CR-608,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cbc:ID)
+EN16931-UBL,UBL-CR-609,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cbc:NameCode)
+EN16931-UBL,UBL-CR-610,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cbc:TestMethod)
+EN16931-UBL,UBL-CR-611,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cbc:ValueQuantity)
+EN16931-UBL,UBL-CR-612,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cbc:ValueQualifier)
+EN16931-UBL,UBL-CR-613,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cbc:ImportanceCode)
+EN16931-UBL,UBL-CR-614,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cbc:ListValue)
+EN16931-UBL,UBL-CR-615,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cac:UsabilityPeriod)
+EN16931-UBL,UBL-CR-616,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cac:ItemPropertyGroup)
+EN16931-UBL,UBL-CR-617,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cac:RangeDimension)
+EN16931-UBL,UBL-CR-618,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty/cac:ItemPropertyRange)
+EN16931-UBL,UBL-CR-619,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ManufacturerParty)
+EN16931-UBL,UBL-CR-620,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:InformationContentProviderParty)
+EN16931-UBL,UBL-CR-621,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:OriginAddress)
+EN16931-UBL,UBL-CR-622,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:ItemInstance)
+EN16931-UBL,UBL-CR-623,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:Certificate)
+EN16931-UBL,UBL-CR-624,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Item/cac:Dimension)
+EN16931-UBL,UBL-CR-625,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cbc:PriceChangeReason)
+EN16931-UBL,UBL-CR-626,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cbc:PriceTypeCode)
+EN16931-UBL,UBL-CR-627,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cbc:PriceType)
+EN16931-UBL,UBL-CR-628,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cbc:OrderableUnitFactorRate)
+EN16931-UBL,UBL-CR-629,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cbc:ValidityPeriod)
+EN16931-UBL,UBL-CR-630,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cbc:PriceList)
+EN16931-UBL,UBL-CR-632,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cbc:ID)
+EN16931-UBL,UBL-CR-633,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode)
+EN16931-UBL,UBL-CR-634,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cbc:AllowanceChargeReason)
+EN16931-UBL,UBL-CR-635,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cbc:MultiplierFactorNumeric)
+EN16931-UBL,UBL-CR-636,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cbc:PrepaidIndicator)
+EN16931-UBL,UBL-CR-637,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cbc:SequenceNumeric)
+EN16931-UBL,UBL-CR-638,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cbc:AccountingCostCode)
+EN16931-UBL,UBL-CR-639,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cbc:AccountingCost)
+EN16931-UBL,UBL-CR-640,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cbc:PerUnitAmount)
+EN16931-UBL,UBL-CR-641,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cac:TaxCategory)
+EN16931-UBL,UBL-CR-642,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cac:TaxTotal)
+EN16931-UBL,UBL-CR-643,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:AllowanceCharge/cac:PaymentMeans)
+EN16931-UBL,UBL-CR-644,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:Price/cac:PricingExchangeRate)
+EN16931-UBL,UBL-CR-645,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:DeliveryTerms)
+EN16931-UBL,UBL-CR-646,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:SubInvoiceLine)
+EN16931-UBL,UBL-CR-647,warning,A,,/ubl:Invoice | /cn:CreditNote,not((cac:InvoiceLine|cac:CreditNoteLine)/cac:ItemPriceExtension)
+EN16931-UBL,UBL-CR-648,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:CustomizationID/@schemeID)
+EN16931-UBL,UBL-CR-649,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:ProfileID/@schemeID)
+EN16931-UBL,UBL-CR-650,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-651,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:SalesOrderID/@schemeID)
+EN16931-UBL,UBL-CR-652,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:PartyTaxScheme/cbc:CompanyID/@schemeID)
+EN16931-UBL,UBL-CR-653,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cbc:PaymentID/@schemeID)
+EN16931-UBL,UBL-CR-654,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-655,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-656,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:InvoiceTypeCode/@listID)
+EN16931-UBL,UBL-CR-657,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:DocumentCurrencyCode/@listID)
+EN16931-UBL,UBL-CR-658,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:TaxCurrencyCode/@listID)
+EN16931-UBL,UBL-CR-659,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:AdditionalDocumentReference/cbc:DocumentTypeCode/@listID)
+EN16931-UBL,UBL-CR-660,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:Country/cbc:IdentificationCode/@listID)
+EN16931-UBL,UBL-CR-661,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cbc:PaymentMeansCode/@listID)
+EN16931-UBL,UBL-CR-662,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cbc:AllowanceChargeReasonCode/@listID)
+EN16931-UBL,UBL-CR-663,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@unitCodeListID)
+EN16931-UBL,UBL-CR-664,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:FinancialInstitution)
+EN16931-UBL,UBL-CR-665,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:AdditionalDocumentReference[cbc:DocumentTypeCode != '130' or not(cbc:DocumentTypeCode)]/cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-666,fatal,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:AdditionalDocumentReference[cbc:DocumentTypeCode = '130']/cac:Attachment)
+EN16931-UBL,UBL-CR-667,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:BuyersItemIdentification/cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-668,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:SellersItemIdentification/cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-669,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:Price/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode)
+EN16931-UBL,UBL-CR-670,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:Price/cac:AllowanceCharge/cbc:AllowanceChargeReason)
+EN16931-UBL,UBL-CR-671,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:Price/cac:AllowanceCharge/cbc:MultiplierFactorNumeric)
+EN16931-UBL,UBL-CR-672,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cbc:CreditNoteTypeCode/@listID)
+EN16931-UBL,UBL-CR-673,fatal,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:AdditionalDocumentReference[cbc:DocumentTypeCode = '130']/cbc:DocumentDescription)
+EN16931-UBL,UBL-CR-674,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cbc:PrimaryAccountNumberID/@schemeID)
+EN16931-UBL,UBL-CR-675,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:CardAccount/cbc:NetworkID/@schemeID)
+EN16931-UBL,UBL-CR-676,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:PaymentMandate/cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-677,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-678,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:TaxCategory/cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-679,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:ClassifiedTaxCategory/cbc:ID/@schemeID)
+EN16931-UBL,UBL-CR-680,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//cac:PaymentMeans/cac:PayerFinancialAccount)
+EN16931-UBL,UBL-CR-681,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cbc:InstructionNote)
+EN16931-UBL,UBL-CR-682,warning,A,,/ubl:Invoice | /cn:CreditNote,not(cac:Delivery/cac:DeliveryAddress)
+EN16931-UBL,UBL-DT-08,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@schemeName)
+EN16931-UBL,UBL-DT-09,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@schemeAgencyName)
+EN16931-UBL,UBL-DT-10,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@schemeDataURI)
+EN16931-UBL,UBL-DT-11,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@schemeURI)
+EN16931-UBL,UBL-DT-12,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@format)
+EN16931-UBL,UBL-DT-13,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@unitCodeListIdentifier)
+EN16931-UBL,UBL-DT-14,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@unitCodeListAgencyIdentifier)
+EN16931-UBL,UBL-DT-15,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@unitCodeListAgencyName)
+EN16931-UBL,UBL-DT-16,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@listAgencyName)
+EN16931-UBL,UBL-DT-17,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@listName)
+EN16931-UBL,UBL-DT-18,warning,A,,/ubl:Invoice | /cn:CreditNote,count(//@name) - count(//cbc:PaymentMeansCode/@name) <= 0
+EN16931-UBL,UBL-DT-19,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@languageID)
+EN16931-UBL,UBL-DT-20,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@listURI)
+EN16931-UBL,UBL-DT-21,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@listSchemeURI)
+EN16931-UBL,UBL-DT-22,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@languageLocaleID)
+EN16931-UBL,UBL-DT-23,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@uri)
+EN16931-UBL,UBL-DT-24,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@currencyCodeListVersionID)
+EN16931-UBL,UBL-DT-25,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@characterSetCode)
+EN16931-UBL,UBL-DT-26,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@encodingCode)
+EN16931-UBL,UBL-DT-27,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@schemeAgencyID)
+EN16931-UBL,UBL-DT-28,warning,A,,/ubl:Invoice | /cn:CreditNote,not(//@listAgencyID)
+EN16931-UBL,UBL-SR-01,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:ContractDocumentReference/cbc:ID) <= 1)
+EN16931-UBL,UBL-SR-02,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:ReceiptDocumentReference/cbc:ID) <= 1)
+EN16931-UBL,UBL-SR-03,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:DespatchDocumentReference/cbc:ID) <= 1)
+EN16931-UBL,UBL-SR-04,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:AdditionalDocumentReference[cbc:DocumentTypeCode='130']/cbc:ID) <= 1)
+EN16931-UBL,UBL-SR-05,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:PaymentTerms/cbc:Note) <= 1)
+EN16931-UBL,UBL-SR-08,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:InvoicePeriod) <= 1)
+EN16931-UBL,UBL-SR-09,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) <= 1)
+EN16931-UBL,UBL-SR-10,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name) <= 1)
+EN16931-UBL,UBL-SR-11,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID) <= 1)
+EN16931-UBL,UBL-SR-12,fatal,B,ends-with/case,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/upper-case(cbc:ID)='VAT']/cbc:CompanyID) <= 1)
+EN16931-UBL,UBL-SR-13,fatal,B,ends-with/case,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/upper-case(cbc:ID)!='VAT']/cbc:CompanyID) <= 1)
+EN16931-UBL,UBL-SR-14,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalForm) <= 1)
+EN16931-UBL,UBL-SR-15,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) <= 1)
+EN16931-UBL,UBL-SR-16,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID) <= 1)
+EN16931-UBL,UBL-SR-17,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID) <= 1)
+EN16931-UBL,UBL-SR-18,fatal,B,ends-with/case,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/upper-case(cbc:ID)='VAT']/cbc:CompanyID) <= 1)
+EN16931-UBL,UBL-SR-24,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:Delivery) <= 1)
+EN16931-UBL,UBL-SR-29,fatal,B,ends-with/case,/ubl:Invoice | /cn:CreditNote,(count(//cac:PartyIdentification/cbc:ID[upper-case(@schemeID) = 'SEPA']) <= 1)
+EN16931-UBL,UBL-SR-39,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:ProjectReference/cbc:ID) <= 1)
+EN16931-UBL,UBL-SR-40,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:AccountingCustomerParty/cac:Party/cac:PartyName/cbc:Name) <= 1)
+EN16931-UBL,UBL-SR-44,fatal,A,,/ubl:Invoice | /cn:CreditNote,count(//cbc:PaymentID[not(preceding::cbc:PaymentID/. = .)]) <= 1
+EN16931-UBL,UBL-SR-45,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:PaymentMeans/cbc:PaymentDueDate) <=1)
+EN16931-UBL,UBL-SR-46,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:PaymentMeans/cbc:PaymentMeansCode/@name) <=1)
+EN16931-UBL,UBL-SR-47,fatal,A,,/ubl:Invoice | /cn:CreditNote,count(//cbc:PaymentMeansCode[not(preceding::cbc:PaymentMeansCode/. = .)]) <= 1
+EN16931-UBL,UBL-SR-49,fatal,A,,/ubl:Invoice | /cn:CreditNote,(count(cac:InvoicePeriod/cbc:DescriptionCode) <=1)
+EN16931-UBL,UBL-SR-54,fatal,A,,/ubl:Invoice | /cn:CreditNote,count(cac:PaymentMeans/cac:CardAccount) <= 1
+EN16931-UBL,UBL-SR-55,fatal,A,,/ubl:Invoice | /cn:CreditNote,count(cac:PaymentMeans/cac:PaymentMandate) <= 1
+EN16931-UBL,UBL-SR-56,fatal,A,,/ubl:Invoice | /cn:CreditNote,count(cac:OriginatorDocumentReference/cbc:ID) <= 1
+EN16931-UBL,UBL-SR-34,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,(count(cbc:Note) <= 1)
+EN16931-UBL,UBL-SR-35,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,(count(cac:OrderLineReference/cbc:LineID) <= 1)
+EN16931-UBL,UBL-SR-36,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,(count(cac:InvoicePeriod) <= 1)
+EN16931-UBL,UBL-SR-37,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,(count(cac:Price/cac:AllowanceCharge/cbc:Amount) <= 1)
+EN16931-UBL,UBL-SR-48,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,count(cac:Item/cac:ClassifiedTaxCategory) = 1
+EN16931-UBL,UBL-SR-50,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,count(cac:Item/cbc:Description) <= 1
+EN16931-UBL,UBL-SR-52,fatal,A,,cac:InvoiceLine | cac:CreditNoteLine,count(cac:DocumentReference) <= 1
+EN16931-UBL,UBL-SR-19,fatal,A,,cac:PayeeParty,(count(cac:PartyName/cbc:Name) <= 1) and ((cac:PartyName/cbc:Name) != (../cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName))
+EN16931-UBL,UBL-SR-20,fatal,B,ends-with/case,cac:PayeeParty,(count(cac:PartyIdentification/cbc:ID[upper-case(@schemeID) != 'SEPA']) <= 1) and ((cac:PartyName/cbc:Name) != (../cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName))
+EN16931-UBL,UBL-SR-21,fatal,A,,cac:PayeeParty,(count(cac:PartyLegalEntity/cbc:CompanyID) <= 1) and ((cac:PartyName/cbc:Name) != (../cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName))
+EN16931-UBL,UBL-SR-26,fatal,A,,cac:PaymentMeans,(count(cbc:PaymentID) <= 1)
+EN16931-UBL,UBL-SR-27,fatal,A,,cac:PaymentMeans,(count(cbc:PaymentMeansCode) <= 1)
+EN16931-UBL,UBL-SR-28,fatal,A,,cac:PaymentMeans,(count(cac:PaymentMandate/cbc:ID) <= 1)
+EN16931-UBL,UBL-SR-06,fatal,A,,cac:BillingReference,(count(cac:InvoiceDocumentReference) <= 1)
+EN16931-UBL,UBL-SR-07,fatal,A,,cac:BillingReference,(cac:InvoiceDocumentReference/cbc:ID)
+EN16931-UBL,UBL-SR-22,fatal,A,,cac:TaxRepresentativeParty,(count(cac:PartyName/cbc:Name) <= 1)
+EN16931-UBL,UBL-SR-23,fatal,A,,cac:TaxRepresentativeParty,(count(cac:PartyTaxScheme/cbc:CompanyID) <= 1)
+EN16931-UBL,UBL-SR-32,fatal,A,,cac:TaxSubtotal,(count(cac:TaxCategory/cbc:TaxExemptionReason) <= 1)
+EN16931-UBL,BR-CL-01,fatal,A,,cbc:InvoiceTypeCode | cbc:CreditNoteTypeCode,"(self::cbc:InvoiceTypeCode and ((not(contains(normalize-space(.), ' ')) and contains(' 71 80 81 82 84 102 130 202 203 204 211 218 219 295 325 326 331 380 382 383 384 385 386 387 388 389 390 393 394 395 456 457 471 472 473 500 501 527 553 575 623 633 751 780 817 870 875 876 877 935 ', concat(' ', normalize-space(.), ' '))))) or (self::cbc:CreditNoteTypeCode and ((not(contains(normalize-space(.), ' "
+EN16931-UBL,BR-CL-03,fatal,A,,cbc:Amount | cbc:BaseAmount | cbc:PriceAmount | cbc:TaxAmount | cbc:TaxableAmount | cbc:LineExtensionAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | cbc:PayableRoundingAmount | cbc:PayableAmount,"((not(contains(normalize-space(@currencyID), ' ')) and contains(' AED AFN ALL AMD AOA ARS AUD AWG AZN BAM BBD BDT BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNH CNY COP COU CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LS"
+EN16931-UBL,BR-CL-04,fatal,A,,cbc:DocumentCurrencyCode,"((not(contains(normalize-space(.), ' ')) and contains(' AED AFN ALL AMD AOA ARS AUD AWG AZN BAM BBD BDT BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNH CNY COP COU CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD "
+EN16931-UBL,BR-CL-05,fatal,A,,cbc:TaxCurrencyCode,"((not(contains(normalize-space(.), ' ')) and contains(' AED AFN ALL AMD AOA ARS AUD AWG AZN BAM BBD BDT BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNH CNY COP COU CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD "
+EN16931-UBL,BR-CL-06,fatal,A,,cac:InvoicePeriod/cbc:DescriptionCode,"((not(contains(normalize-space(.), ' ')) and contains(' 3 35 432 ', concat(' ', normalize-space(.), ' '))))"
+EN16931-UBL,BR-CL-07,fatal,A,,cac:AdditionalDocumentReference[cbc:DocumentTypeCode = '130']/cbc:ID[@schemeID] | cac:DocumentReference[cbc:DocumentTypeCode = '130']/cbc:ID[@schemeID],"((not(contains(normalize-space(@schemeID), ' ')) and contains(' AAA AAB AAC AAD AAE AAF AAG AAH AAI AAJ AAK AAL AAM AAN AAO AAP AAQ AAR AAS AAT AAU AAV AAW AAX AAY AAZ ABA ABB ABC ABD ABE ABF ABG ABH ABI ABJ ABK ABL ABM ABN ABO ABP ABQ ABR ABS ABT ABU ABV ABW ABX ABY ABZ AC ACA ACB ACC ACD ACE ACF ACG ACH ACI ACJ ACK ACL ACN ACO ACP ACQ ACR ACT ACU ACV ACW ACX ACY ACZ ADA ADB ADC ADD ADE ADF ADG A"
+EN16931-UBL,BR-CL-10,fatal,A,,cac:PartyIdentification/cbc:ID[@schemeID],"((not(contains(normalize-space(@schemeID), ' ')) and contains(' 0002 0003 0004 0005 0006 0007 0008 0009 0010 0011 0012 0013 0014 0015 0016 0017 0018 0019 0020 0021 0022 0023 0024 0025 0026 0027 0028 0029 0030 0031 0032 0033 0034 0035 0036 0037 0038 0039 0040 0041 0042 0043 0044 0045 0046 0047 0048 0049 0050 0051 0052 0053 0054 0055 0056 0057 0058 0059 0060 0061 0062 0063 0064 0065 0066 0067 0068 0"
+EN16931-UBL,BR-CL-11,fatal,A,,cac:PartyLegalEntity/cbc:CompanyID[@schemeID],"((not(contains(normalize-space(@schemeID), ' ')) and contains(' 0002 0003 0004 0005 0006 0007 0008 0009 0010 0011 0012 0013 0014 0015 0016 0017 0018 0019 0020 0021 0022 0023 0024 0025 0026 0027 0028 0029 0030 0031 0032 0033 0034 0035 0036 0037 0038 0039 0040 0041 0042 0043 0044 0045 0046 0047 0048 0049 0050 0051 0052 0053 0054 0055 0056 0057 0058 0059 0060 0061 0062 0063 0064 0065 0066 0067 0068 0"
+EN16931-UBL,BR-CL-13,fatal,A,,cac:CommodityClassification/cbc:ItemClassificationCode[@listID],"((not(contains(normalize-space(@listID), ' ')) and contains(' AA AB AC AD AE AF AG AH AI AJ AK AL AM AN AO AP AQ AR AS AT AU AV AW AX AY AZ BA BB BC BD BE BF BG BH BI BJ BK BL BM BN BO BP BQ BR BS BT BU BV BW BX BY BZ CC CG CL CR CV DR DW EC EF EMD EN FS GB GN GMN GS HS IB IN IS IT IZ MA MF MN MP NB ON PD PL PO PPI PV QS RC RN RU RY SA SG SK SN SRS SRT SRU SRV SRW SRX SRY SRZ SS SSA SSB SSC SSD SS"
+EN16931-UBL,BR-CL-14,fatal,A,,cac:Country/cbc:IdentificationCode,"((not(contains(normalize-space(.), ' ')) and contains(' 1A AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP"
+EN16931-UBL,BR-CL-15,fatal,A,,cac:OriginCountry/cbc:IdentificationCode,"((not(contains(normalize-space(.), ' ')) and contains(' 1A AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP"
+EN16931-UBL,BR-CL-16,fatal,A,,cac:PaymentMeans/cbc:PaymentMeansCode,"( ( not(contains(normalize-space(.),' ')) and contains( ' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 74 75 76 77 78 91 92 93 94 95 96 97 98 ZZZ ',concat(' ',normalize-space(.),' ') ) ) )"
+EN16931-UBL,BR-CL-17,fatal,A,,cac:TaxCategory/cbc:ID,"( ( not(contains(normalize-space(.),' ')) and contains( ' AE L M E S Z G O K B ',concat(' ',normalize-space(.),' ') ) ) )"
+EN16931-UBL,BR-CL-18,fatal,A,,cac:ClassifiedTaxCategory/cbc:ID,"( ( not(contains(normalize-space(.),' ')) and contains( ' AE L M E S Z G O K B ',concat(' ',normalize-space(.),' ') ) ) )"
+EN16931-UBL,BR-CL-19,fatal,A,,cac:AllowanceCharge[cbc:ChargeIndicator = false()]/cbc:AllowanceChargeReasonCode,"((not(contains(normalize-space(.), ' ')) and contains(' 41 42 60 62 63 64 65 66 67 68 70 71 88 95 100 102 103 104 105 ', concat(' ', normalize-space(.), ' '))))"
+EN16931-UBL,BR-CL-20,fatal,A,,cac:AllowanceCharge[cbc:ChargeIndicator = true()]/cbc:AllowanceChargeReasonCode,"((not(contains(normalize-space(.), ' ')) and contains(' AA AAA AAC AAD AAE AAF AAH AAI AAS AAT AAV AAY AAZ ABA ABB ABC ABD ABF ABK ABL ABN ABR ABS ABT ABU ACF ACG ACH ACI ACJ ACK ACL ACM ACS ADC ADE ADJ ADK ADL ADM ADN ADO ADP ADQ ADR ADT ADW ADY ADZ AEA AEB AEC AED AEF AEH AEI AEJ AEK AEL AEM AEN AEO AEP AES AET AEU AEV AEW AEX AEY AEZ AJ AU CA CAB CAD CAE CAF CAI CAJ CAK CAL CAM CAN CAO CAP CAQ "
+EN16931-UBL,BR-CL-21,fatal,A,,cac:StandardItemIdentification/cbc:ID[@schemeID],"((not(contains(normalize-space(@schemeID), ' ')) and contains(' 0002 0003 0004 0005 0006 0007 0008 0009 0010 0011 0012 0013 0014 0015 0016 0017 0018 0019 0020 0021 0022 0023 0024 0025 0026 0027 0028 0029 0030 0031 0032 0033 0034 0035 0036 0037 0038 0039 0040 0041 0042 0043 0044 0045 0046 0047 0048 0049 0050 0051 0052 0053 0054 0055 0056 0057 0058 0059 0060 0061 0062 0063 0064 0065 0066 0067 0068 0"
+EN16931-UBL,BR-CL-22,fatal,B,ends-with/case,cbc:TaxExemptionReasonCode,"((not(contains(normalize-space(.), ' ')) and contains(' VATEX-EU-79-C VATEX-EU-132 VATEX-EU-132-1A VATEX-EU-132-1B VATEX-EU-132-1C VATEX-EU-132-1D VATEX-EU-132-1E VATEX-EU-132-1F VATEX-EU-132-1G VATEX-EU-132-1H VATEX-EU-132-1I VATEX-EU-132-1J VATEX-EU-132-1K VATEX-EU-132-1L VATEX-EU-132-1M VATEX-EU-132-1N VATEX-EU-132-1O VATEX-EU-132-1P VATEX-EU-132-1Q VATEX-EU-135-1 VATEX-EU-143 VATEX-EU-143-1A V"
+EN16931-UBL,BR-CL-23,fatal,A,,cbc:InvoicedQuantity[@unitCode] | cbc:BaseQuantity[@unitCode] | cbc:CreditedQuantity[@unitCode],"((not(contains(normalize-space(@unitCode), ' ')) and contains(' 10 11 13 14 15 20 21 22 23 24 25 27 28 33 34 35 37 38 40 41 56 57 58 59 60 61 74 77 80 81 85 87 89 91 1I 2A 2B 2C 2G 2H 2I 2J 2K 2L 2M 2N 2P 2Q 2R 2U 2X 2Y 2Z 3B 3C 4C 4G 4H 4K 4L 4M 4N 4O 4P 4Q 4R 4T 4U 4W 4X 5A 5B 5E 5J A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A2 A20 A21 A22 A23 A24 A26 A27 A28 A29 A3 A30 A31 A32 A33 A34 A35 A36 A37 "
+EN16931-UBL,BR-CL-24,fatal,A,,cbc:EmbeddedDocumentBinaryObject[@mimeCode],((@mimeCode = 'application/pdf' or @mimeCode = 'image/png' or @mimeCode = 'image/jpeg' or @mimeCode = 'text/csv' or @mimeCode = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' or @mimeCode = 'application/vnd.oasis.opendocument.spreadsheet'))
+EN16931-UBL,BR-CL-25,fatal,A,,cbc:EndpointID[@schemeID],"((not(contains(normalize-space(@schemeID), ' ')) and contains(' 0002 0007 0009 0037 0060 0088 0096 0097 0106 0130 0135 0142 0147 0151 0154 0158 0170 0177 0183 0184 0188 0190 0191 0192 0193 0194 0195 0196 0198 0199 0200 0201 0202 0203 0204 0205 0208 0209 0210 0211 0212 0213 0215 0216 0217 0218 0219 0220 0221 0225 0230 0235 0240 0244 0242 0245 0246 0248 9910 9913 9914 9915 9918 9919 9920 9922 9923 9"
+EN16931-UBL,BR-CL-26,fatal,A,,cac:DeliveryLocation/cbc:ID[@schemeID],"((not(contains(normalize-space(@schemeID), ' ')) and contains(' 0002 0003 0004 0005 0006 0007 0008 0009 0010 0011 0012 0013 0014 0015 0016 0017 0018 0019 0020 0021 0022 0023 0024 0025 0026 0027 0028 0029 0030 0031 0032 0033 0034 0035 0036 0037 0038 0039 0040 0041 0042 0043 0044 0045 0046 0047 0048 0049 0050 0051 0052 0053 0054 0055 0056 0057 0058 0059 0060 0061 0062 0063 0064 0065 0066 0067 0068 0"
+XRechnung-UBL,BR-DE-1,fatal,A,,/ubl:Invoice | /cn:CreditNote,cac:PaymentMeans
+XRechnung-UBL,BR-DE-15,fatal,A,,/ubl:Invoice | /cn:CreditNote,cbc:BuyerReference[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-16,fatal,C,sequence-literal,/ubl:Invoice | /cn:CreditNote,"(not( ($BT-95-UBL-Inv = $supportedVATCodes or $BT-95-UBL-CN = $supportedVATCodes) or ($BT-102 = $supportedVATCodes) or ($BT-151 = $supportedVATCodes) ) or (cac:TaxRepresentativeParty, $BT-31orBT-32Path))"
+XRechnung-UBL,BR-DE-17,warning,C,sequence-literal,/ubl:Invoice | /cn:CreditNote,normalize-space(cbc:InvoiceTypeCode) = $supportedInvAndCNTypeCodes or normalize-space(cbc:CreditNoteTypeCode) = $supportedInvAndCNTypeCodes
+XRechnung-UBL,BR-DE-18,fatal,C,regex-in-sequence;some/every,/ubl:Invoice | /cn:CreditNote,"every $line in cac:PaymentTerms/cbc:Note[1]/tokenize(. , '(\r?\n)')[starts-with( normalize-space(.) , '#')] satisfies matches ( normalize-space ($line), $XR-SKONTO-REGEX) and matches( cac:PaymentTerms/cbc:Note[1]/tokenize(. , '#.+#')[last()], '^\s*\n' )"
+XRechnung-UBL,BR-DE-21,warning,A,,/ubl:Invoice | /cn:CreditNote,cbc:CustomizationID = $XR-CIUS-ID or cbc:CustomizationID = $XR-EXTENSION-ID or cbc:CustomizationID = $XR-CVD-ID
+XRechnung-UBL,BR-DE-22,fatal,A,,/ubl:Invoice | /cn:CreditNote,count(cac:AdditionalDocumentReference) = count(cac:AdditionalDocumentReference[not(./cac:Attachment/cbc:EmbeddedDocumentBinaryObject/@filename = preceding-sibling::cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject/@filename)])
+XRechnung-UBL,BR-DE-26,warning,A,,/ubl:Invoice | /cn:CreditNote,((not(normalize-space(cbc:InvoiceTypeCode) = '384' or normalize-space(cbc:CreditNoteTypeCode) = '384') or (cac:BillingReference/cac:InvoiceDocumentReference)))
+XRechnung-UBL,BR-DE-30,fatal,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate) or (cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID='SEPA'] | cac:PayeeParty/cac:PartyIdentification/cbc:ID[@schemeID='SEPA'])
+XRechnung-UBL,BR-DE-31,fatal,A,,/ubl:Invoice | /cn:CreditNote,not(cac:PaymentMeans/cac:PaymentMandate) or (cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID)
+XRechnung-UBL,BR-DE-TMP-32,information,C,some/every,/ubl:Invoice | /cn:CreditNote,cac:Delivery/cbc:ActualDeliveryDate or cac:InvoicePeriod or (every $line in (cac:InvoiceLine | cac:CreditNoteLine) satisfies $line/cac:InvoicePeriod)
+XRechnung-UBL,BR-TMP-2,fatal,B,matches/replace,/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference | /cn:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference,"matches(cbc:URI, $XR-URL-REGEX)"
+XRechnung-UBL,BR-TMP-6,warning,B,matches/replace,cbc:IssueDate | cbc:DueDate | cbc:StartDate | cbc:EndDate | cbc:ActualDeliveryDate |        cbc:IssueDate | cbc:TaxPointDate | cbc:PaymentDueDate,"matches(normalize-space(text()), '^\d{4}-\d{2}-\d{2}$')"
+XRechnung-UBL,BR-DE-2,fatal,A,,/ubl:Invoice/cac:AccountingSupplierParty | /cn:CreditNote/cac:AccountingSupplierParty,cac:Party/cac:Contact
+XRechnung-UBL,BR-DE-3,fatal,A,,/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress | /cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress,cbc:CityName[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-4,fatal,A,,/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress | /cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress,cbc:PostalZone[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-5,fatal,A,,/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact | /cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact,cbc:Name[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-6,fatal,A,,/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact | /cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact,cbc:Telephone[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-7,fatal,A,,/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact | /cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact,cbc:ElectronicMail[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-27,warning,B,matches/replace,/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact | /cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact,"matches(normalize-space(cbc:Telephone), $XR-TELEPHONE-REGEX)"
+XRechnung-UBL,BR-DE-28,warning,B,matches/replace,/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact | /cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact,"matches(normalize-space(cbc:ElectronicMail), $XR-EMAIL-REGEX)"
+XRechnung-UBL,BR-DE-8,fatal,A,,/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress | /cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress,cbc:CityName[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-9,fatal,A,,/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress | /cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress,cbc:PostalZone[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-10,fatal,A,,/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address | /cn:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address,cbc:CityName[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-11,fatal,A,,/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address | /cn:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address,cbc:PostalZone[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-19,warning,C,sequence-literal;user-function,"/ubl:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('30','58')] | /cn:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('30','58')]",not(normalize-space(cbc:PaymentMeansCode) = '58') or xr:checkIBAN(string(cac:PayeeFinancialAccount/cbc:ID))
+XRechnung-UBL,BR-DE-23-a,fatal,C,sequence-literal,"/ubl:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('30','58')] | /cn:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('30','58')]",cac:PayeeFinancialAccount
+XRechnung-UBL,BR-DE-23-b,fatal,C,sequence-literal,"/ubl:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('30','58')] | /cn:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('30','58')]",not(cac:CardAccount) and not(cac:PaymentMandate)
+XRechnung-UBL,BR-DE-24-a,fatal,C,sequence-literal,"/ubl:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('48','54','55')] |/cn:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('48','54','55')]",cac:CardAccount
+XRechnung-UBL,BR-DE-24-b,fatal,C,sequence-literal,"/ubl:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('48','54','55')] |/cn:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = ('48','54','55')]",not(cac:PayeeFinancialAccount) and not(cac:PaymentMandate)
+XRechnung-UBL,BR-DE-20,warning,C,user-function,/ubl:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = '59'] | /cn:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = '59'],not(normalize-space(cbc:PaymentMeansCode) = '59') or xr:checkIBAN(string(cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID))
+XRechnung-UBL,BR-DE-25-a,fatal,A,,/ubl:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = '59'] | /cn:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = '59'],cac:PaymentMandate
+XRechnung-UBL,BR-DE-25-b,fatal,A,,/ubl:Invoice/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = '59'] | /cn:CreditNote/cac:PaymentMeans[normalize-space(cbc:PaymentMeansCode) = '59'],not(cac:PayeeFinancialAccount) and not(cac:CardAccount)
+XRechnung-UBL,BR-DE-14,fatal,A,,/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal | /cn:CreditNote/cac:TaxTotal/cac:TaxSubtotal,cac:TaxCategory/cbc:Percent[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DEX-01,fatal,A,,cbc:EmbeddedDocumentBinaryObject[$isExtension],.[@mimeCode = 'application/pdf' or @mimeCode = 'image/png' or @mimeCode = 'image/jpeg' or @mimeCode = 'text/csv' or @mimeCode = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' or @mimeCode = 'application/vnd.oasis.opendocument.spreadsheet' or @mimeCode = 'application/xml']
+XRechnung-UBL,BR-DEX-02,warning,C,some/every;xs-cast/constructor,/ubl:Invoice[$isExtension],(every $invoiceline in /ubl:Invoice/cac:InvoiceLine[ exists (./cac:SubInvoiceLine) ] satisfies $invoiceline/xs:decimal(cbc:LineExtensionAmount) = sum($invoiceline/cac:SubInvoiceLine/xs:decimal(cbc:LineExtensionAmount))) and (count( //cac:SubInvoiceLine [count(cac:SubInvoiceLine) > 0 and xs:decimal(cbc:LineExtensionAmount) = sum(cac:SubInvoiceLine/xs:decimal(cbc:LineExtensionAmount))]) = count(//ca
+XRechnung-UBL,BR-DEX-03,fatal,B,exists/empty,/ubl:Invoice[$isExtension],not(exists(//cac:SubInvoiceLine/cac:Item[ count ( cac:ClassifiedTaxCategory) != 1]))
+XRechnung-UBL,BR-DEX-09,fatal,C,if-then-else;xs-cast/constructor,cac:LegalMonetaryTotal[$isExtension],(round((xs:decimal(cbc:PayableAmount) - $payableroundingamount) * 10 * 10) div 100) = (round((xs:decimal(cbc:TaxInclusiveAmount) - $prepaidamount + $thirdpartyprepaidamount) * 10 * 10) div 100)
+XRechnung-UBL,BR-DEX-04,fatal,A,,cac:PartyIdentification/cbc:ID[@schemeID and $isExtension],"((not(contains(normalize-space(@schemeID), ' ')) and contains($ISO-6523-ICD-EXT-CODES, concat(' ', normalize-space(@schemeID), ' ')))) or ((not(contains(normalize-space(@schemeID), ' ')) and contains(' SEPA ', concat(' ', normalize-space(@schemeID), ' '))) and ((ancestor::cac:AccountingSupplierParty) or (ancestor::cac:PayeeParty)))"
+XRechnung-UBL,BR-DEX-05,fatal,A,,cac:PartyLegalEntity/cbc:CompanyID[@schemeID and $isExtension],"((not(contains(normalize-space(@schemeID), ' ')) and contains($ISO-6523-ICD-EXT-CODES, concat(' ', normalize-space(@schemeID), ' '))))"
+XRechnung-UBL,BR-DEX-06,fatal,A,,cac:StandardItemIdentification/cbc:ID[@schemeID and $isExtension],"((not(contains(normalize-space(@schemeID), ' ')) and contains($ISO-6523-ICD-EXT-CODES, concat(' ', normalize-space(@schemeID), ' '))))"
+XRechnung-UBL,BR-DEX-07,fatal,A,,cbc:EndpointID[@schemeID and $isExtension],"((not(contains(normalize-space(@schemeID), ' ')) and contains($CEF-EAS-EXT-CODES, concat(' ', normalize-space(@schemeID), ' '))))"
+XRechnung-UBL,BR-DEX-08,fatal,A,,cac:DeliveryLocation/cbc:ID[@schemeID and $isExtension],"((not(contains(normalize-space(@schemeID), ' ')) and contains($ISO-6523-ICD-EXT-CODES, concat(' ', normalize-space(@schemeID), ' '))))"
+XRechnung-UBL,BR-DEX-10,fatal,C,xs-cast/constructor,/ubl:Invoice/cac:PrepaidPayment[$isExtension],cbc:ID[boolean(normalize-space(xs:string(.)))]
+XRechnung-UBL,BR-DEX-11,fatal,C,xs-cast/constructor,/ubl:Invoice/cac:PrepaidPayment[$isExtension],cbc:PaidAmount[boolean(normalize-space(xs:string(.)))]
+XRechnung-UBL,BR-DEX-12,fatal,C,xs-cast/constructor,/ubl:Invoice/cac:PrepaidPayment[$isExtension],cbc:InstructionID[boolean(normalize-space(xs:string(.)))]
+XRechnung-UBL,BR-DEX-13,fatal,A,,/ubl:Invoice/cac:PrepaidPayment[$isExtension],"string-length(substring-after(cbc:PaidAmount, '.')) <= 2"
+XRechnung-UBL,BR-DEX-14,fatal,A,,/ubl:Invoice/cac:PrepaidPayment[$isExtension],cbc:PaidAmount/@currencyID = parent::node()/cbc:DocumentCurrencyCode
+XRechnung-UBL,BR-DE-CVD-02,fatal,A,,(/ubl:Invoice | /cn:CreditNote)[$isCVD],cac:OriginatorDocumentReference/cbc:ID[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-CVD-01,fatal,A,,(/ubl:Invoice | /cn:CreditNote)[$isCVD],cac:ContractDocumentReference/cbc:ID[boolean(normalize-space(.))]
+XRechnung-UBL,BR-DE-CVD-03,fatal,A,,(/ubl:Invoice | /cn:CreditNote)[$isCVD],(cac:InvoiceLine/cac:Item | cac:CreditNoteLine/cac:Item)[cac:CommodityClassification/cbc:ItemClassificationCode/@listID = 'CVD' and cac:AdditionalItemProperty/cbc:Name = 'cva']
+XRechnung-UBL,BR-DE-CVD-06-a,fatal,A,,(/ubl:Invoice[$isCVD]/cac:InvoiceLine | /cn:CreditNote[$isCVD]/cac:CreditNoteLine)/cac:Item,not(cac:CommodityClassification/cbc:ItemClassificationCode[@listID = 'CVD']) or count(cac:AdditionalItemProperty[cbc:Name = 'cva']) = 1
+XRechnung-UBL,BR-DE-CVD-06-b,fatal,A,,(/ubl:Invoice[$isCVD]/cac:InvoiceLine | /cn:CreditNote[$isCVD]/cac:CreditNoteLine)/cac:Item,not(cac:AdditionalItemProperty[cbc:Name = 'cva']) or count(cac:CommodityClassification/cbc:ItemClassificationCode[@listID = 'CVD']) = 1
+XRechnung-UBL,BR-TMP-CVD-01,fatal,A,,(/ubl:Invoice[$isCVD]/cac:InvoiceLine | /cn:CreditNote[$isCVD]/cac:CreditNoteLine)/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode,"((not(contains(normalize-space(@listID), ' ')) and contains($UNTDID-7143-CVD-CODES, concat(' ', normalize-space(@listID), ' '))))"
+XRechnung-UBL,BR-DE-CVD-04,fatal,A,,(/ubl:Invoice[$isCVD]/cac:InvoiceLine | /cn:CreditNote[$isCVD]/cac:CreditNoteLine)/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode,not(normalize-space(@listID) = 'CVD') or normalize-space(.) = $CVD-VEHICLE-CATEGORY
+XRechnung-UBL,BR-DE-CVD-05,fatal,A,,(/ubl:Invoice[$isCVD]/cac:InvoiceLine | /cn:CreditNote[$isCVD]/cac:CreditNoteLine)/cac:Item/cac:AdditionalItemProperty[cbc:Name = 'cva'],normalize-space(cbc:Value) = $CVA-CODES
+XRechnung-CII,BR-DE-30,fatal,A,,/rsm:CrossIndustryInvoice,(($BT-89-path or $BT-91-path) and $BT-90-path) or $BG-19-not-existing
+XRechnung-CII,BR-DE-31,fatal,A,,/rsm:CrossIndustryInvoice,(($BT-89-path or $BT-90-path) and $BT-91-path) or $BG-19-not-existing
+XRechnung-CII,BR-DE-1,fatal,A,,/rsm:CrossIndustryInvoice,rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans
+XRechnung-CII,BR-DE-15,fatal,A,,/rsm:CrossIndustryInvoice,rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerReference[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-16,fatal,C,sequence-literal,/rsm:CrossIndustryInvoice,"not((rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:TypeCode = 'VAT' and rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:CategoryCode = ('S', 'Z', 'E', 'AE', 'K', 'G', 'L', 'M')) or (rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTr"
+XRechnung-CII,BR-DE-17,warning,C,sequence-literal,/rsm:CrossIndustryInvoice,"normalize-space(rsm:ExchangedDocument/ram:TypeCode) = ('326', '380', '384', '389', '381', '875', '876', '877')"
+XRechnung-CII,BR-DE-18,fatal,C,regex-in-sequence;some/every,/rsm:CrossIndustryInvoice,"every $line in rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:Description[1]/tokenize(. , '(\r?\n)')[starts-with( normalize-space(.) , '#')] satisfies matches ( normalize-space ($line), $XR-SKONTO-REGEX ) and matches( rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:Description[1]/tokenize"
+XRechnung-CII,BR-DE-22,fatal,A,,/rsm:CrossIndustryInvoice,count(//ram:AdditionalReferencedDocument) = count(//ram:AdditionalReferencedDocument[not(./ram:AttachmentBinaryObject/@filename = preceding-sibling::ram:AdditionalReferencedDocument/ram:AttachmentBinaryObject/@filename)])
+XRechnung-CII,BR-DE-26,warning,A,,/rsm:CrossIndustryInvoice,not(normalize-space(rsm:ExchangedDocument/ram:TypeCode) = '384') or (rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:InvoiceReferencedDocument)
+XRechnung-CII,BR-DE-21,warning,A,,/rsm:CrossIndustryInvoice/rsm:ExchangedDocumentContext,ram:GuidelineSpecifiedDocumentContextParameter/ram:ID = $XR-CIUS-ID or ram:GuidelineSpecifiedDocumentContextParameter/ram:ID = $XR-EXTENSION-ID or ram:GuidelineSpecifiedDocumentContextParameter/ram:ID = $XR-CVD-ID
+XRechnung-CII,BR-DE-2,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty,ram:DefinedTradeContact
+XRechnung-CII,BR-DE-3,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress,ram:CityName[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-4,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress,ram:PostcodeCode[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-5,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact,"(ram:PersonName,ram:DepartmentName)[boolean(normalize-space(.))]"
+XRechnung-CII,BR-DE-6,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact,ram:TelephoneUniversalCommunication/ram:CompleteNumber[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-7,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact,ram:EmailURIUniversalCommunication/ram:URIID[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-27,warning,B,matches/replace,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact,"matches(normalize-space(ram:TelephoneUniversalCommunication/ram:CompleteNumber), $XR-TELEPHONE-REGEX)"
+XRechnung-CII,BR-DE-28,warning,B,matches/replace,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact,"matches(normalize-space(ram:EmailURIUniversalCommunication/ram:URIID), $XR-EMAIL-REGEX)"
+XRechnung-CII,BR-DE-8,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress,ram:CityName[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-9,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress,ram:PostcodeCode[boolean(normalize-space(.))]
+XRechnung-CII,BR-TMP-2,fatal,B,exists/empty;matches/replace,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument[ram:TypeCode = '916'],"not(exists(ram:URIID)) or (matches(ram:URIID, $XR-URL-REGEX))"
+XRechnung-CII,BR-TMP-4,warning,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument[ram:TypeCode = '916'],count(ram:Name) <= 1
+XRechnung-CII,BR-TMP-5,warning,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument[ram:TypeCode = '916'],count(ram:AttachmentBinaryObject) <= 1
+XRechnung-CII,BR-TMP-7,warning,B,matches/replace,udt:DateTimeString | qdt:DateTimeString | udt:DateString,"normalize-space(@format) = '102' and matches(normalize-space(text()), '^\d{8}$')"
+XRechnung-CII,BR-DE-10,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress,ram:CityName[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-11,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress,ram:PostcodeCode[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-19,warning,C,sequence-literal;user-function,"/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans[normalize-space(ram:TypeCode) = ('30','58')]",not(normalize-space(ram:TypeCode) = '58') or xr:checkIBAN(string(ram:PayeePartyCreditorFinancialAccount/ram:IBANID))
+XRechnung-CII,BR-DE-23-a,fatal,C,sequence-literal,"/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans[normalize-space(ram:TypeCode) = ('30','58')]",ram:PayeePartyCreditorFinancialAccount
+XRechnung-CII,BR-DE-23-b,fatal,C,sequence-literal,"/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans[normalize-space(ram:TypeCode) = ('30','58')]",not(ram:ApplicableTradeSettlementFinancialCard) and not(/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:DirectDebitMandateID or /rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:CreditorReferenceID or ram:PayerPartyDebtorFinancialAccount/ram:IBANID)
+XRechnung-CII,BR-DE-24-a,fatal,C,sequence-literal,"/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans[normalize-space(ram:TypeCode) = ('48','54','55')]",ram:ApplicableTradeSettlementFinancialCard
+XRechnung-CII,BR-DE-24-b,fatal,C,sequence-literal,"/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans[normalize-space(ram:TypeCode) = ('48','54','55')]",not(ram:PayeePartyCreditorFinancialAccount) and not(/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:DirectDebitMandateID or /rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:CreditorReferenceID or ram:PayerPartyDebtorFinancialAccount/ram:IBANID)
+XRechnung-CII,BR-DE-20,warning,C,user-function,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans[normalize-space(ram:TypeCode) = '59'],not(normalize-space(ram:TypeCode) = '59') or xr:checkIBAN(string(ram:PayerPartyDebtorFinancialAccount/ram:IBANID))
+XRechnung-CII,BR-DE-25-a,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans[normalize-space(ram:TypeCode) = '59'],/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:DirectDebitMandateID or /rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:CreditorReferenceID or ram:PayerPartyDebtorFinancialAccount/ram:IBANID
+XRechnung-CII,BR-DE-25-b,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans[normalize-space(ram:TypeCode) = '59'],not(ram:PayeePartyCreditorFinancialAccount) and not(ram:PayeeSpecifiedCreditorFinancialInstitution) and not(ram:PayerSpecifiedDebtorFinancialInstitution) and not(ram:ApplicableTradeSettlementFinancialCard)
+XRechnung-CII,BR-DE-14,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax,ram:RateApplicablePercent[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-TMP-32,information,C,some/every,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction,ram:ApplicableHeaderTradeDelivery/ram:ActualDeliverySupplyChainEvent/ram:OccurrenceDateTime or ram:ApplicableHeaderTradeSettlement/ram:BillingSpecifiedPeriod or (every $line in ram:IncludedSupplyChainTradeLineItem satisfies $line/ram:SpecifiedLineTradeSettlement/ram:BillingSpecifiedPeriod)
+XRechnung-CII,BR-TMP-3,fatal,A,,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem,not(ram:SpecifiedLineTradeAgreement/ram:GrossPriceProductTradePrice/ram:BasisQuantity and ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:BasisQuantity) or (ram:SpecifiedLineTradeAgreement/ram:GrossPriceProductTradePrice/ram:BasisQuantity = ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:BasisQuantity and (not(ram:SpecifiedLineTradeAgreement/ram:NetPriceProductT
+XRechnung-CII,BR-DEX-15,warning,B,exists/empty,/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:AssociatedDocumentLineDocument[$isExtension],not(exists(//ram:ParentLineID))
+XRechnung-CII,BR-DEX-04,fatal,A,,//ram:GlobalID[@schemeID and $isExtension][not(ancestor::ram:SpecifiedTradeProduct) and not(ancestor::ram:ShipToTradeParty)],"((not(contains(normalize-space(@schemeID), ' ')) and contains($ISO-6523-ICD-EXT-CODES, concat(' ', normalize-space(@schemeID), ' '))))"
+XRechnung-CII,BR-DEX-05,fatal,A,,ram:ID[@schemeID and $isExtension][not(ancestor::ram:SpecifiedTaxRegistration)],"((not(contains(normalize-space(@schemeID), ' ')) and contains($ISO-6523-ICD-EXT-CODES, concat(' ', normalize-space(@schemeID), ' '))))"
+XRechnung-CII,BR-DEX-06,fatal,A,,ram:SpecifiedTradeProduct/ram:GlobalID[@schemeID and $isExtension],"((not(contains(normalize-space(@schemeID), ' ')) and contains($ISO-6523-ICD-EXT-CODES, concat(' ', normalize-space(@schemeID), ' '))))"
+XRechnung-CII,BR-DEX-07,fatal,A,,ram:URIUniversalCommunication/ram:URIID[@schemeID and $isExtension],"((not(contains(normalize-space(@schemeID), ' ')) and contains($CEF-EAS-EXT-CODES, concat(' ', normalize-space(@schemeID), ' '))))"
+XRechnung-CII,BR-DEX-08,fatal,A,,ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:GlobalID[@schemeID and $isExtension],"((not(contains(normalize-space(@schemeID), ' ')) and contains($ISO-6523-ICD-EXT-CODES, concat(' ', normalize-space(@schemeID), ' '))))"
+XRechnung-CII,BR-DEX-01,fatal,A,,ram:AttachmentBinaryObject[$isExtension],.[@mimeCode = 'application/pdf' or @mimeCode = 'image/png' or @mimeCode = 'image/jpeg' or @mimeCode = 'text/csv' or @mimeCode = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' or @mimeCode = 'application/vnd.oasis.opendocument.spreadsheet' or @mimeCode = 'application/xml']
+XRechnung-CII,BR-DE-CVD-03,fatal,A,,/rsm:CrossIndustryInvoice[$isCVD]/rsm:SupplyChainTradeTransaction,ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct[ram:DesignatedProductClassification/ram:ClassCode/@listID = 'CVD' and ram:ApplicableProductCharacteristic/ram:Description = 'cva']
+XRechnung-CII,BR-DE-CVD-06-b,fatal,A,,/rsm:CrossIndustryInvoice[$isCVD]/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct,not(ram:ApplicableProductCharacteristic/ram:Description = 'cva') or count(ram:DesignatedProductClassification/ram:ClassCode[@listID = 'CVD']) = 1
+XRechnung-CII,BR-DE-CVD-06-a,fatal,A,,/rsm:CrossIndustryInvoice[$isCVD]/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct,not(ram:DesignatedProductClassification/ram:ClassCode/@listID = 'CVD') or count(ram:ApplicableProductCharacteristic[ram:Description = 'cva']) = 1
+XRechnung-CII,BR-TMP-CVD-01,fatal,A,,/rsm:CrossIndustryInvoice[$isCVD]/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:DesignatedProductClassification/ram:ClassCode,"((not(contains(normalize-space(@listID), ' ')) and contains($UNTDID-7143-CVD-CODES, concat(' ', normalize-space(@listID), ' '))))"
+XRechnung-CII,BR-DE-CVD-04,fatal,A,,/rsm:CrossIndustryInvoice[$isCVD]/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:DesignatedProductClassification/ram:ClassCode,not(normalize-space(@listID) = 'CVD') or normalize-space(.) = $CVD-VEHICLE-CATEGORY
+XRechnung-CII,BR-DE-CVD-05,fatal,A,,/rsm:CrossIndustryInvoice[$isCVD]/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:ApplicableProductCharacteristic[ram:Description = 'cva'],normalize-space(ram:Value) = $CVA-CODES
+XRechnung-CII,BR-DE-CVD-01,fatal,A,,/rsm:CrossIndustryInvoice[$isCVD]/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement,ram:ContractReferencedDocument/ram:IssuerAssignedID[boolean(normalize-space(.))]
+XRechnung-CII,BR-DE-CVD-02,fatal,A,,/rsm:CrossIndustryInvoice[$isCVD]/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement,ram:AdditionalReferencedDocument[normalize-space(ram:TypeCode) = '50' and normalize-space(ram:IssuerAssignedID)]

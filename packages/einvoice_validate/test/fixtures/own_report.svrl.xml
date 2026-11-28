@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svrl:schematron-output xmlns:svrl="http://purl.oclc.org/dsdl/svrl" title="example">
+  <svrl:active-pattern id="p1"/>
+  <svrl:fired-rule context="/ubl:Invoice"/>
+  <svrl:failed-assert test="cbc:BuyerReference" id="BR-DE-15" flag="fatal" location="/*:Invoice[1]">
+    <svrl:text>[BR-DE-15] The element
+      "Buyer reference" must be transmitted.</svrl:text>
+  </svrl:failed-assert>
+  <svrl:failed-assert test="string-length(.) &lt; 10" id="BR-DE-X" flag="warning" location="/*:Invoice[1]/cbc:Note[1]">
+    <svrl:text>Note is long.</svrl:text>
+  </svrl:failed-assert>
+  <svrl:failed-assert test="false()" id="NO-FLAG">
+    <svrl:text>No flag given.</svrl:text>
+  </svrl:failed-assert>
+  <svrl:successful-report test="true()" id="INFO-1" flag="information">
+    <svrl:text>Info only.</svrl:text>
+  </svrl:successful-report>
+  <svrl:successful-report test="true()" id="REPORT-NOFLAG">
+    <svrl:text>Report without flag.</svrl:text>
+  </svrl:successful-report>
+  <other:failed-assert xmlns:other="urn:other" id="IGNORED"/>
+</svrl:schematron-output>

@@ -1,0 +1,442 @@
+{
+ "Aufmass.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "B01_01_Einfach_fx.pdf": {
+  "found": true,
+  "profile": "basic",
+  "syntax": "cii"
+ },
+ "B02_01_Rechnungskorrektur_fx.pdf": {
+  "found": true,
+  "profile": "basic",
+  "syntax": "cii"
+ },
+ "B03_01_Taxifahrt_fx.pdf": {
+  "found": true,
+  "profile": "basic",
+  "syntax": "cii"
+ },
+ "BASIC-WL_Buchungshilfe_fx.pdf": {
+  "found": true,
+  "profile": "basicwl",
+  "syntax": "cii"
+ },
+ "BASIC-WL_Einfach_fx.pdf": {
+  "found": true,
+  "profile": "basicwl",
+  "syntax": "cii"
+ },
+ "Betriebskostenabrechnung.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "E01_01_1_Teilrechnung_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E02_01_2_Teilrechnung_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E03_01_AbweichenderZahlungsempf_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E04_01_Betriebskostenabrechnung_NEU_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E05_01_Einfach_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E06_01_Einfach_DueDate_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E07_01_Einfach_negativePaymentDue_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E08_01_Elektron_Anlage_XML_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E09_01_ElektronischeAdresse_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E10_01_Gutschrift_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E11_01_Haftpflichtversicherung_Versicherungssteuer_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E12_01_Innergemeinschaftliche_Lieferungen_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E13_01_Kleinunternehmer_ohneUStId_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E14_01_Kraftfahrversicherung_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E15_01_Miete_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E16_01_OEPNV_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E17_01_Photovoltaik_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E18_01_Physiotherapeut_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E19_01_Rabatte_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E20_01_Rechnungskorrektur_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E22_01_RechnungsUebertragung_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E22_01_Reisekosten_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E23_01_Sachversicherung_berechneter_Steuersatz_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E24_01_SEPA_Prenotification_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "E25_01_steuerbefreite_Auslandslieferung_fx.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "EN16931_1_Teilrechnung.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "EN16931_Einfach.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "EXTENDED_Fremdwaehrung_wdis_fx-pdfa4.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "ElektronRapport.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "EmptyPDFA1.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "Hotelrechnung-Immo.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "MINIMUM_Buchungshilfe_fx.pdf": {
+  "found": true,
+  "profile": "minimum",
+  "syntax": "cii"
+ },
+ "MINIMUM_Rechnung_fx.pdf": {
+  "found": true,
+  "profile": "minimum",
+  "syntax": "cii"
+ },
+ "Mietvertrag.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "MustangBeispiel20221026.pdf": {
+  "found": true,
+  "profile": "en16931",
+  "syntax": "cii"
+ },
+ "MustangGnuaccountingBeispielRE-20170509_505.pdf": {
+  "found": true,
+  "profile": null,
+  "syntax": "zugferd1Legacy"
+ },
+ "MustangGnuaccountingBeispielRE-20170509_505PDF14.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "MustangGnuaccountingBeispielRE-20170509_505PDFA3.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "MustangGnuaccountingBeispielRE-20170509_505blanko.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "MustangGnuaccountingBeispielRE-20171118_506blanko.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "MustangGnuaccountingBeispielRE-20190610_507blanko.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "MustangGnuaccountingBeispielRE-20201121_508blanko.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "MustangGnuaccountingBeispielRE-20201121_508blankoA3.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "NKD_2026.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "ORDER-X_EX01_ORDER_FULL_DATA-COMFORT.pdf": {
+  "found": true,
+  "profile": null,
+  "syntax": "orderX"
+ },
+ "Taxi-Nue-und-Berlin.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "VIP_2026.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "X01_01_600700800900_Dauermietrechnung_unbefristet__fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X01_02_600700801000_NK_Abrechnung_zur_Dauermietrechnung_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X01_03_7600700800900_Dauermietrechnung_KorrekturRE__fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X02_01_SubInvoiceLines_Buero_Material_Bsp3___fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X03_01_Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X04_01_Sammelrechnung_3_Bestellungen_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X05_01_einfach_Bau__1_Abschlagsrechnung_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X05_02_einfach_Bau__2_Abschlagsrechnung_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X05_03_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X06_01_Fallschutz-Set_SubInvoiceLine_Bsp5_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X07_01_Fremdwaehrung_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X08_01_Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X09_01_InnergemeinschLieferungMehrereBestellungen_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X10_01_Kleinunternehmer_ohneUStId_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X11_01_Kostenrechnung_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X12_01_Maschinen-Serial_NR__BT-X-307_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X13_01_Projektabschlussrechnung_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X14_01_Rechnungskorrektur_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X15_01_steuerfreie_Innergemeinschaftliche_Lieferung_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X16_01_Stornogutschrift_zu_RE_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X16_02_Rechnung_f\u00fcr_Storno_Gutschrift__fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X17_01_SubInvoiceLines_Hardware_Bsp2_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X18_01_SubInvoiceLines_Kaffee_Bundle_Set_Bsp4____fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X19_01_Warenrechnung_fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "X20_01_SubInvoiceLines_Buero_Material_Bsp3___fx.pdf": {
+  "found": true,
+  "profile": "extended",
+  "syntax": "cii"
+ },
+ "XRECHNUNG_Betriebskostenabrechnung_fx.pdf": {
+  "found": true,
+  "profile": "other",
+  "syntax": "cii"
+ },
+ "XRECHNUNG_Einfach_fx.pdf": {
+  "found": true,
+  "profile": "xrechnung",
+  "syntax": "cii"
+ },
+ "XRECHNUNG_Elektron_fx.pdf": {
+  "found": true,
+  "profile": "xrechnung",
+  "syntax": "cii"
+ },
+ "XRECHNUNG_Reisekostenabrechnung_fx.pdf": {
+  "found": true,
+  "profile": "xrechnung",
+  "syntax": "cii"
+ },
+ "ZTESTZUGFERD_1_INVDSS_012015738820PDF-1.pdf": {
+  "found": true,
+  "profile": "other",
+  "syntax": "cii"
+ },
+ "Zahlungsaufstellung.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "corrupt-factur-x-waytoosmall.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "veraPDFtestsuite6-7-11-t01-fail-a.pdf": {
+  "found": false,
+  "profile": null,
+  "syntax": null
+ },
+ "zugferd_invoice.pdf": {
+  "found": true,
+  "profile": null,
+  "syntax": "zugferd1Legacy"
+ }
+}

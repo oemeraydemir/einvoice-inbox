@@ -1,0 +1,15 @@
+einvoice-inbox
+Copyright 2026 Ömer Aydemir
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material
+- docs/rule_feasibility.csv contains short excerpts (assertion expressions) of publicly available
+  Schematron rule sets. They are used for analysis only:
+  * EN 16931 rules (CEN) as published in the OpenPEPPOL repository, licence EUPL-1.2.
+  * XRechnung Schematron by KoSIT / xeinkauf, licence Apache-2.0
+    (https://github.com/itplr-kosit/xrechnung-schematron).
+- The tests use own fixtures. Public sample invoices from the Mustang project and from ZUGFeRD/corpus
+  (both Apache-2.0) are downloaded by tool/fetch_corpus*.sh for measurements and are not redistributed here.
+- The XRechnung standard and EN 16931 are developed by CEN; the copyright rests with CEN, copies are available
+  free of charge via DIN. This project is independent and is not endorsed by KoSIT, CEN or DIN.

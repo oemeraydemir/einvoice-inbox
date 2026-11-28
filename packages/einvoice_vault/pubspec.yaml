@@ -1,0 +1,18 @@
+name: einvoice_vault
+description: Tamper-evident, local-first audit chain for received e-invoices (SHA-256 hash chain, audit export and verifier). Work in progress.
+version: 0.1.0
+repository: https://github.com/oemeraydemir/einvoice-inbox
+publish_to: none # remove before publishing to pub.dev
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  crypto: ^3.0.3
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.0
+
+executables:
+  verify_audit:

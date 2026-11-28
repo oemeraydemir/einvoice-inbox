@@ -1,0 +1,11 @@
+asserts loaded: 1035; Tier-A (pure XPath 1.0): 850
+ubl-br-dex-09-prepaidpayment.xml           expected_valid=None  got_valid=False no ground truth  failed=['UBL-CR-470']
+ubl001.xml                                 expected_valid=True  got_valid=True  MATCH            failed=[]
+ubl002.xml                                 expected_valid=False got_valid=False MATCH            failed=['BR-06', 'UBL-CR-001']
+ubl003.xml                                 expected_valid=False got_valid=False MATCH            failed=['BR-09']
+ubl004.xml                                 expected_valid=False got_valid=False MATCH            failed=['BR-DE-3']
+ubl005.xml                                 expected_valid=False got_valid=False MATCH            failed=['BR-03']
+ubl006.xml                                 expected_valid=False got_valid=False MATCH            failed=['BR-01']
+ubl008.xml                                 expected_valid=False got_valid=False MATCH            failed=['BR-25', 'BR-27', 'BR-CL-01', 'BR-DE-15', 'BR-S-01', 'UBL-SR-48']
+
+outcome agreement with KoSIT ground truth: 7/7
